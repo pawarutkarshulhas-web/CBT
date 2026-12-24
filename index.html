@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Exam Portal — ईंग्रजी व बुद्धिमत्ता चाचणी Paper 2</title>
-  <!-- Firebase App & Realtime Database Compat SDK (loads safely only when configured) -->
+  <title>Online Exam Portal — Scholarship Paper 1 &amp; Paper 2</title>
+  <!-- Firebase App & Realtime Database Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
@@ -33,11 +33,7 @@
       --radius: 8px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
@@ -47,7 +43,6 @@
       min-height: 100vh;
     }
 
-    /* Slim Top Navbar */
     .navbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -61,12 +56,7 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
       background: var(--primary);
       color: #fff;
@@ -76,25 +66,10 @@
       border-radius: 6px;
       letter-spacing: 0.4px;
     }
+    .brand-title { font-size: 17px; font-weight: 700; color: var(--text); }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -110,105 +85,53 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+    .btn:hover:not(:disabled) { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #166534; }
+    .btn-warning { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning); }
+    .btn-warning.active { background: #d97706; border-color: #b45309; color: #fff; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #991b1b; }
+    .btn-sm { padding: 6px 10px; font-size: 13px; }
 
-    .btn:hover:not(:disabled) {
-      background: var(--surface-alt);
-      border-color: #cbd5e1;
-    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
+    .hidden { display: none !important; }
 
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-      border-color: var(--primary-hover);
-    }
-
-    .btn-success {
-      background: var(--success);
-      border-color: var(--success);
-      color: #fff;
-    }
-
-    .btn-success:hover:not(:disabled) {
-      background: #166534;
-    }
-
-    .btn-warning {
-      background: var(--warning-bg);
-      border-color: var(--warning-border);
-      color: var(--warning);
-    }
-
-    .btn-warning.active {
-      background: #d97706;
-      border-color: #b45309;
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #fff;
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: #991b1b;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 13px;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 24px 20px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Home View */
-    .home-wrap {
-      max-width: 720px;
-      margin: 24px auto;
-    }
+    .home-wrap { max-width: 760px; margin: 20px auto; }
 
     .resume-banner {
       background: var(--warning-bg);
       border: 1px solid var(--warning-border);
       border-radius: var(--radius);
       padding: 14px 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
+    .resume-info { font-size: 14px; color: #78350f; }
 
-    .resume-info {
-      font-size: 14px;
-      color: #78350f;
+    .student-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
     }
 
     .exam-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 26px;
+      padding: 24px;
       box-shadow: var(--shadow);
+      margin-bottom: 18px;
     }
 
     .exam-tag {
@@ -221,18 +144,8 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
-
-    .exam-card h1 {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .exam-desc {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
+    .exam-card h1, .exam-card h2 { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+    .exam-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
 
     .meta-grid {
       display: grid;
@@ -242,41 +155,21 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
-      margin-bottom: 20px;
-    }
-
-    .meta-item span {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .meta-item strong {
-      font-size: 15px;
-      color: var(--text);
-    }
-
-    .student-row {
-      display: flex;
-      gap: 12px;
-      align-items: flex-end;
-      flex-wrap: wrap;
       margin-bottom: 16px;
     }
+    .meta-item span { display: block; font-size: 12px; color: var(--text-muted); }
+    .meta-item strong { font-size: 15px; color: var(--text); }
 
-    .input-group {
-      flex: 1;
-      min-width: 220px;
+    .card-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
-
+    .input-group { flex: 1; min-width: 220px; }
+    .input-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text); }
     .input-group input {
       width: 100%;
       padding: 9px 12px;
@@ -285,29 +178,20 @@
       font-size: 14px;
       outline: none;
     }
-
-    .input-group input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
-    }
+    .input-group input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12); }
 
     .instructions-box {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 22px;
       font-size: 13px;
       color: var(--text-muted);
+      box-shadow: var(--shadow);
     }
+    .instructions-box ul { padding-left: 18px; margin-top: 6px; }
+    .instructions-box li { margin-bottom: 4px; }
 
-    .instructions-box ul {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-
-    .instructions-box li {
-      margin-bottom: 4px;
-    }
-
-    /* Exam View Layout */
     .exam-topbar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -322,12 +206,7 @@
       box-shadow: var(--shadow);
     }
 
-    .section-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .section-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab-btn {
       padding: 6px 12px;
       font-size: 13px;
@@ -338,19 +217,9 @@
       color: var(--text-muted);
       cursor: pointer;
     }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .timer-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .timer-wrap { display: flex; align-items: center; gap: 12px; }
     .timer-box {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 17px;
@@ -361,31 +230,16 @@
       color: var(--primary);
       border: 1px solid #bfdbfe;
     }
-
-    .timer-box.warning {
-      background: var(--warning-bg);
-      color: var(--warning);
-      border-color: var(--warning-border);
-    }
-
+    .timer-box.warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
     .timer-box.danger {
       background: var(--danger-bg);
       color: var(--danger);
       border-color: var(--danger-border);
       animation: pulse 1s infinite;
     }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.65; }
-    }
-
-    .cbt-grid {
-      display: grid;
-      grid-template-columns: 1fr 330px;
-      gap: 18px;
-      align-items: start;
-    }
+    .cbt-grid { display: grid; grid-template-columns: 1fr 330px; gap: 18px; align-items: start; }
 
     .question-panel {
       background: var(--surface);
@@ -409,12 +263,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-
-    .q-number {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
+    .q-number { font-size: 16px; font-weight: 700; }
     .q-badge {
       font-size: 12px;
       font-weight: 600;
@@ -437,32 +286,20 @@
       margin-bottom: 16px;
       font-size: 14px;
       color: #334155;
+      white-space: pre-line;
     }
-
     .passage-title {
       font-weight: 700;
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: var(--primary);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
-    .q-text {
-      font-size: 16.5px;
-      font-weight: 600;
-      margin-bottom: 18px;
-      color: var(--text);
-      white-space: pre-line;
-    }
+    .q-text { font-size: 16.5px; font-weight: 600; margin-bottom: 18px; color: var(--text); white-space: pre-line; }
 
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
     .option-card {
       display: flex;
       align-items: center;
@@ -474,16 +311,8 @@
       transition: all 0.12s ease;
       background: var(--surface);
     }
-
-    .option-card:hover {
-      border-color: #93c5fd;
-      background: #f8fbff;
-    }
-
-    .option-card.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
+    .option-card:hover { border-color: #93c5fd; background: #f8fbff; }
+    .option-card.selected { border-color: var(--primary); background: var(--primary-soft); }
 
     .opt-letter {
       width: 28px;
@@ -498,12 +327,7 @@
       flex-shrink: 0;
       background: #fff;
     }
-
-    .option-card.selected .opt-letter {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .option-card.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .q-footer {
       border-top: 1px solid var(--border);
@@ -514,14 +338,8 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+    .q-footer-group { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .q-footer-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Palette Sidebar */
     .palette-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -529,15 +347,7 @@
       padding: 16px;
       box-shadow: var(--shadow);
     }
-
-    .palette-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .palette-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
 
     .legend-grid {
       display: grid;
@@ -548,33 +358,14 @@
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      display: inline-block;
-      border: 1px solid var(--border);
-    }
-
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid var(--border); }
     .dot.ans { background: var(--success); border-color: var(--success); }
     .dot.flag { background: #f59e0b; border-color: #d97706; }
     .dot.ans-flag { background: var(--purple); border-color: var(--purple); }
     .dot.unans { background: #f1f5f9; border-color: #cbd5e1; }
 
-    .filter-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
+    .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 10px; }
     .filter-btn {
       padding: 5px 4px;
       font-size: 11.5px;
@@ -585,12 +376,7 @@
       cursor: pointer;
       color: var(--text-muted);
     }
-
-    .filter-btn.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
+    .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
 
     .jump-flagged-btn {
       width: 100%;
@@ -601,10 +387,7 @@
       font-size: 12.5px;
       padding: 7px 10px;
     }
-
-    .jump-flagged-btn:hover:not(:disabled) {
-      background: #fde68a;
-    }
+    .jump-flagged-btn:hover:not(:disabled) { background: #fde68a; }
 
     .palette-grid {
       display: grid;
@@ -614,7 +397,6 @@
       overflow-y: auto;
       padding: 2px;
     }
-
     .p-btn {
       height: 36px;
       border-radius: 6px;
@@ -626,38 +408,13 @@
       color: var(--text);
       position: relative;
     }
+    .p-btn.ans { background: var(--success); border-color: var(--success); color: #fff; }
+    .p-btn.flag { background: #f59e0b; border-color: #d97706; color: #fff; }
+    .p-btn.ans-flag { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .p-btn.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
 
-    .p-btn.ans {
-      background: var(--success);
-      border-color: var(--success);
-      color: #fff;
-    }
+    .shortcut-hint { margin-top: 10px; font-size: 11.5px; color: var(--text-muted); text-align: center; }
 
-    .p-btn.flag {
-      background: #f59e0b;
-      border-color: #d97706;
-      color: #fff;
-    }
-
-    .p-btn.ans-flag {
-      background: var(--purple);
-      border-color: var(--purple);
-      color: #fff;
-    }
-
-    .p-btn.current {
-      outline: 2.5px solid var(--primary);
-      outline-offset: 1px;
-    }
-
-    .shortcut-hint {
-      margin-top: 10px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    /* Results View */
     .results-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -666,14 +423,7 @@
       box-shadow: var(--shadow);
       margin-bottom: 20px;
     }
-
-    .score-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin: 18px 0;
-    }
-
+    .score-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0; }
     .score-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -681,35 +431,12 @@
       padding: 14px;
       text-align: center;
     }
+    .score-box span { display: block; font-size: 12px; color: var(--text-muted); }
+    .score-box strong { font-size: 20px; color: var(--text); }
 
-    .score-box span {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .score-box strong {
-      font-size: 20px;
-      color: var(--text);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-      margin-top: 10px;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th {
-      background: var(--surface-alt);
-      font-weight: 700;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-alt); font-weight: 700; }
 
     .review-item {
       border: 1px solid var(--border);
@@ -718,7 +445,6 @@
       margin-bottom: 12px;
       background: var(--surface);
     }
-
     .review-item.correct { border-left: 4px solid var(--success); }
     .review-item.wrong { border-left: 4px solid var(--danger); }
     .review-item.skipped { border-left: 4px solid #94a3b8; }
@@ -732,13 +458,7 @@
       flex-wrap: wrap;
       gap: 6px;
     }
-
-    .badge-status {
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
+    .badge-status { font-weight: 700; padding: 2px 8px; border-radius: 4px; }
     .badge-correct { background: var(--success-bg); color: var(--success); }
     .badge-wrong { background: var(--danger-bg); color: var(--danger); }
     .badge-skip { background: #f1f5f9; color: #475569; }
@@ -753,7 +473,6 @@
       color: #334155;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -764,7 +483,6 @@
       z-index: 100;
       padding: 16px;
     }
-
     .modal-box {
       background: var(--surface);
       border-radius: 10px;
@@ -775,11 +493,7 @@
       padding: 22px;
       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
     }
-
-    .modal-box.modal-lg {
-      max-width: 920px;
-    }
-
+    .modal-box.modal-lg { max-width: 920px; }
     .modal-header {
       display: flex;
       align-items: center;
@@ -788,18 +502,8 @@
       padding-bottom: 12px;
       margin-bottom: 14px;
     }
-
-    .modal-header h3 {
-      font-size: 18px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
+    .modal-header h3 { font-size: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
 
     .warn-alert {
       background: var(--warning-bg);
@@ -836,26 +540,13 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12.5px;
     }
-
-    .trail-row {
-      padding: 5px 4px;
-      border-bottom: 1px dashed #cbd5e1;
-    }
-
-    .trail-row:last-child {
-      border-bottom: none;
-    }
+    .trail-row { padding: 5px 4px; border-bottom: 1px dashed #cbd5e1; }
+    .trail-row:last-child { border-bottom: none; }
 
     @media (max-width: 900px) {
-      .cbt-grid {
-        grid-template-columns: 1fr;
-      }
-      .score-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .meta-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .cbt-grid { grid-template-columns: 1fr; }
+      .score-grid { grid-template-columns: repeat(2, 1fr); }
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -880,11 +571,10 @@
 
     <!-- 1. HOME VIEW -->
     <section id="homeView" class="home-wrap">
-      <!-- Auto-Save Resume Banner -->
       <div id="resumeBanner" class="resume-banner hidden">
         <div class="resume-info">
           <strong>Unfinished Attempt Found:</strong>
-          <span id="resumeDetails">ईंग्रजी व बुद्धिमत्ता चाचणी Paper 2</span>
+          <span id="resumeDetails"></span>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-primary btn-sm" onclick="resumeSavedExam()">Resume Exam</button>
@@ -892,49 +582,58 @@
         </div>
       </div>
 
-      <!-- Active Exam Card -->
+      <div class="student-card">
+        <div class="input-group">
+          <label for="studentNameInput">Student Name &amp; City (विद्यार्थ्याचे नाव व शहर)</label>
+          <input type="text" id="studentNameInput" placeholder="e.g., Aarav Pawar — Pune" />
+        </div>
+      </div>
+
+      <!-- Paper 1 Card -->
       <div class="exam-card">
-        <span class="exam-tag">ACTIVE TEST • PAPER 2</span>
-        <h1 id="homeExamTitle">ईंग्रजी व बुद्धिमत्ता चाचणी Paper 2</h1>
-        <p class="exam-desc" id="homeExamDesc">English Language (Q1–Q25) &amp; Intelligence Test / बुद्धिमत्ता चाचणी (Q26–Q50)</p>
+        <span class="exam-tag">ACTIVE TEST • PAPER 1</span>
+        <h2>गणित व मराठी Paper 1</h2>
+        <p class="exam-desc">प्रथम भाषा मराठी (Q1–Q25) व गणित (Q26–Q50) — संख्याज्ञान, संख्यांवरील क्रिया, सांख्यिकी, व्यावहारिक गणित व बीजगणित</p>
 
         <div class="meta-grid">
-          <div class="meta-item">
-            <span>Total Questions</span>
-            <strong>50 Questions</strong>
-          </div>
-          <div class="meta-item">
-            <span>Maximum Marks</span>
-            <strong>100 Marks (+2 each)</strong>
-          </div>
-          <div class="meta-item">
-            <span>Duration</span>
-            <strong>60 Minutes</strong>
-          </div>
-          <div class="meta-item">
-            <span>Negative Marking</span>
-            <strong>None (0)</strong>
-          </div>
+          <div class="meta-item"><span>Total Questions</span><strong>50 Questions</strong></div>
+          <div class="meta-item"><span>Maximum Marks</span><strong>100 Marks (+2 each)</strong></div>
+          <div class="meta-item"><span>Duration</span><strong>60 Minutes</strong></div>
+          <div class="meta-item"><span>Negative Marking</span><strong>None (0)</strong></div>
         </div>
 
-        <div class="student-row">
-          <div class="input-group">
-            <label for="studentNameInput">Student Name &amp; City (विद्यार्थ्याचे नाव व शहर)</label>
-            <input type="text" id="studentNameInput" placeholder="e.g., Aarav Pawar — Pune" />
-          </div>
-          <button class="btn btn-primary" style="height:40px; padding:0 22px;" onclick="startExam('paper2')">
-            Start Exam →
-          </button>
+        <div class="card-action-row">
+          <span style="font-size:13px; color:var(--text-muted);">मराठी (25 प्रश्न) • गणित (25 प्रश्न)</span>
+          <button class="btn btn-primary" style="height:40px; padding:0 22px;" onclick="startExam('paper1')">Start Paper 1 →</button>
+        </div>
+      </div>
+
+      <!-- Paper 2 Card -->
+      <div class="exam-card">
+        <span class="exam-tag">ACTIVE TEST • PAPER 2</span>
+        <h2>ईंग्रजी व बुद्धिमत्ता चाचणी Paper 2</h2>
+        <p class="exam-desc">English Language (Q1–Q25) &amp; Intelligence Test / बुद्धिमत्ता चाचणी (Q26–Q50)</p>
+
+        <div class="meta-grid">
+          <div class="meta-item"><span>Total Questions</span><strong>50 Questions</strong></div>
+          <div class="meta-item"><span>Maximum Marks</span><strong>100 Marks (+2 each)</strong></div>
+          <div class="meta-item"><span>Duration</span><strong>60 Minutes</strong></div>
+          <div class="meta-item"><span>Negative Marking</span><strong>None (0)</strong></div>
         </div>
 
-        <div class="instructions-box">
-          <strong>Exam Instructions:</strong>
-          <ul>
-            <li>Use <strong>Flag for Review</strong> on difficult questions to mark them in orange and solve them afterward from the Question Palette.</li>
-            <li>Your progress and answers are automatically saved locally so you can resume if interrupted.</li>
-            <li>Keyboard Shortcuts: <strong>←</strong> Previous, <strong>→</strong> Save &amp; Next, <strong>F</strong> Flag/Unflag.</li>
-          </ul>
+        <div class="card-action-row">
+          <span style="font-size:13px; color:var(--text-muted);">English (25 Qs) • बुद्धिमत्ता चाचणी (25 Qs)</span>
+          <button class="btn btn-primary" style="height:40px; padding:0 22px;" onclick="startExam('paper2')">Start Paper 2 →</button>
         </div>
+      </div>
+
+      <div class="instructions-box">
+        <strong>Exam Instructions:</strong>
+        <ul>
+          <li>Use <strong>Flag for Review</strong> on difficult questions to mark them in orange and solve them afterward from the Question Palette.</li>
+          <li>Your progress and answers are automatically saved locally so you can resume if interrupted.</li>
+          <li>Keyboard Shortcuts: <strong>←</strong> Previous, <strong>→</strong> Save &amp; Next, <strong>F</strong> Flag/Unflag.</li>
+        </ul>
       </div>
     </section>
 
@@ -942,12 +641,8 @@
     <section id="examView" class="hidden">
       <div class="exam-topbar">
         <div>
-          <div style="font-weight:700; font-size:15px;" id="activeExamTitle">ईंग्रजी व बुद्धिमत्ता चाचणी Paper 2</div>
-          <div class="section-tabs" style="margin-top:6px;">
-            <button class="tab-btn active" id="secTabAll" onclick="jumpToSection('all')">All (1–50)</button>
-            <button class="tab-btn" id="secTabEng" onclick="jumpToSection('English')">English (1–25)</button>
-            <button class="tab-btn" id="secTabInt" onclick="jumpToSection('बुद्धिमत्ता चाचणी')">बुद्धिमत्ता चाचणी (26–50)</button>
-          </div>
+          <div style="font-weight:700; font-size:15px;" id="activeExamTitle"></div>
+          <div class="section-tabs" id="sectionTabsContainer" style="margin-top:6px;"></div>
         </div>
 
         <div class="timer-wrap">
@@ -960,27 +655,23 @@
       </div>
 
       <div class="cbt-grid">
-        <!-- Left: Question Panel -->
         <div class="question-panel">
           <div>
             <div class="q-header">
               <div>
-                <span class="q-number" id="qNumberLabel">Question 1 of 50</span>
-                <span class="q-badge" id="qSectionBadge">English</span>
+                <span class="q-number" id="qNumberLabel">Question 1</span>
+                <span class="q-badge" id="qSectionBadge"></span>
                 <span class="q-badge">+2 Marks</span>
               </div>
-              <button id="flagBtn" class="btn btn-warning btn-sm" onclick="toggleFlag()">
-                ⚑ Flag for Review
-              </button>
+              <button id="flagBtn" class="btn btn-warning btn-sm" onclick="toggleFlag()">⚑ Flag for Review</button>
             </div>
 
             <div id="passageBox" class="passage-box hidden">
-              <div class="passage-title">Reading Passage (Q23 – Q25)</div>
+              <div class="passage-title" id="passageTitle">Reading Passage</div>
               <div id="passageText"></div>
             </div>
 
             <div id="qText" class="q-text"></div>
-
             <div id="optionsContainer" class="options-list"></div>
           </div>
 
@@ -995,7 +686,6 @@
           </div>
         </div>
 
-        <!-- Right: Question Dashboard / Palette -->
         <aside class="palette-panel">
           <div class="palette-title">
             <span>Question Palette</span>
@@ -1006,11 +696,11 @@
             <div class="legend-item"><span class="dot ans"></span> Answered (<span id="cntAns">0</span>)</div>
             <div class="legend-item"><span class="dot flag"></span> Flagged (<span id="cntFlag">0</span>)</div>
             <div class="legend-item"><span class="dot ans-flag"></span> Ans + Flag (<span id="cntAnsFlag">0</span>)</div>
-            <div class="legend-item"><span class="dot unans"></span> Unanswered (<span id="cntUnans">50</span>)</div>
+            <div class="legend-item"><span class="dot unans"></span> Unanswered (<span id="cntUnans">0</span>)</div>
           </div>
 
           <div class="filter-row">
-            <button class="filter-btn active" id="fltAll" onclick="setPaletteFilter('all')">All (50)</button>
+            <button class="filter-btn active" id="fltAll" onclick="setPaletteFilter('all')">All</button>
             <button class="filter-btn" id="fltFlag" onclick="setPaletteFilter('flagged')">Flagged</button>
             <button class="filter-btn" id="fltUnans" onclick="setPaletteFilter('unanswered')">Unans</button>
             <button class="filter-btn" id="fltAns" onclick="setPaletteFilter('answered')">Ans</button>
@@ -1022,9 +712,7 @@
 
           <div id="paletteGrid" class="palette-grid"></div>
 
-          <div class="shortcut-hint">
-            Shortcuts: <strong>←</strong> Prev • <strong>→</strong> Next • <strong>F</strong> Flag
-          </div>
+          <div class="shortcut-hint">Shortcuts: <strong>←</strong> Prev • <strong>→</strong> Next • <strong>F</strong> Flag</div>
         </aside>
       </div>
     </section>
@@ -1035,7 +723,7 @@
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
           <div>
             <span class="exam-tag">RESULT SUMMARY</span>
-            <h2 id="resExamTitle">ईंग्रजी व बुद्धिमत्ता चाचणी Paper 2</h2>
+            <h2 id="resExamTitle"></h2>
             <p style="font-size:13.5px; color:var(--text-muted);" id="resStudentMeta"></p>
           </div>
           <div style="display:flex; gap:8px;">
@@ -1045,39 +733,17 @@
         </div>
 
         <div class="score-grid">
-          <div class="score-box">
-            <span>Total Score</span>
-            <strong id="resScore">0 / 100</strong>
-          </div>
-          <div class="score-box">
-            <span>Accuracy / %</span>
-            <strong id="resPercent">0%</strong>
-          </div>
-          <div class="score-box">
-            <span>Correct (+2)</span>
-            <strong style="color:var(--success);" id="resCorrect">0</strong>
-          </div>
-          <div class="score-box">
-            <span>Incorrect</span>
-            <strong style="color:var(--danger);" id="resWrong">0</strong>
-          </div>
-          <div class="score-box">
-            <span>Time Taken</span>
-            <strong id="resTimeTaken">00:00</strong>
-          </div>
+          <div class="score-box"><span>Total Score</span><strong id="resScore">0 / 100</strong></div>
+          <div class="score-box"><span>Accuracy / %</span><strong id="resPercent">0%</strong></div>
+          <div class="score-box"><span>Correct (+2)</span><strong style="color:var(--success);" id="resCorrect">0</strong></div>
+          <div class="score-box"><span>Incorrect</span><strong style="color:var(--danger);" id="resWrong">0</strong></div>
+          <div class="score-box"><span>Time Taken</span><strong id="resTimeTaken">00:00</strong></div>
         </div>
 
         <h4 style="margin-top:14px; font-size:15px;">Section-wise Performance</h4>
         <table>
           <thead>
-            <tr>
-              <th>Section</th>
-              <th>Questions</th>
-              <th>Correct</th>
-              <th>Wrong</th>
-              <th>Unanswered</th>
-              <th>Marks</th>
-            </tr>
+            <tr><th>Section</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Unanswered</th><th>Marks</th></tr>
           </thead>
           <tbody id="sectionBreakdownBody"></tbody>
         </table>
@@ -1087,7 +753,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <h3>Question-by-Question Solution Review</h3>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="tab-btn active" id="revFltAll" onclick="renderReviewList('all')">All (50)</button>
+            <button class="tab-btn active" id="revFltAll" onclick="renderReviewList('all')">All</button>
             <button class="tab-btn" id="revFltWrong" onclick="renderReviewList('wrong')">Incorrect</button>
             <button class="tab-btn" id="revFltCorrect" onclick="renderReviewList('correct')">Correct</button>
             <button class="tab-btn" id="revFltSkipped" onclick="renderReviewList('skipped')">Unanswered</button>
@@ -1107,12 +773,10 @@
         <h3>Submit Exam Confirmation</h3>
         <button class="btn btn-sm" onclick="closeSubmitModal()">✕</button>
       </div>
-      <p style="font-size:14px; color:var(--text-muted); margin-bottom:12px;">
-        Please review your attempt summary before final submission:
-      </p>
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:12px;">Please review your attempt summary before final submission:</p>
       <table>
         <tbody>
-          <tr><td>Total Questions</td><td><strong>50</strong></td></tr>
+          <tr><td>Total Questions</td><td><strong id="subModalTotal">50</strong></td></tr>
           <tr><td>Answered</td><td><strong style="color:var(--success);" id="subModalAns">0</strong></td></tr>
           <tr><td>Unanswered</td><td><strong id="subModalUnans">0</strong></td></tr>
           <tr><td>Flagged for Review</td><td><strong style="color:var(--warning);" id="subModalFlag">0</strong></td></tr>
@@ -1124,9 +788,7 @@
       </div>
 
       <div class="modal-actions">
-        <button id="reviewFlaggedModalBtn" class="btn btn-warning hidden" onclick="reviewFlaggedFromModal()">
-          ⚑ Review Flagged Questions
-        </button>
+        <button id="reviewFlaggedModalBtn" class="btn btn-warning hidden" onclick="reviewFlaggedFromModal()">⚑ Review Flagged Questions</button>
         <button class="btn" onclick="closeSubmitModal()">Cancel</button>
         <button class="btn btn-success" onclick="submitExam('MANUAL_SUBMIT')">Confirm &amp; Submit</button>
       </div>
@@ -1141,7 +803,6 @@
         <button class="btn btn-sm" onclick="closeLogsModal()">✕</button>
       </div>
 
-      <!-- Teacher PIN Unlock Bar -->
       <div class="logs-status-bar">
         <span id="logsModeStatus">Showing this device's logs. Enter Teacher PIN to view all students' cloud logs.</span>
         <div id="teacherUnlockControls" style="display:flex; gap:6px; align-items:center;">
@@ -1157,8 +818,8 @@
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-        <input type="text" id="logSearchInput" placeholder="Search by student name or city..." oninput="renderLogsTable()"
-          style="padding:7px 11px; border:1px solid var(--border); border-radius:6px; font-size:13.5px; min-width:240px;" />
+        <input type="text" id="logSearchInput" placeholder="Search by student name, city or exam..." oninput="renderLogsTable()"
+          style="padding:7px 11px; border:1px solid var(--border); border-radius:6px; font-size:13.5px; min-width:250px;" />
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn btn-sm" onclick="exportLogsCSV()">Export CSV</button>
           <button class="btn btn-sm" onclick="exportLogsJSON()">Export JSON</button>
@@ -1169,15 +830,7 @@
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr>
-              <th>Date &amp; Time</th>
-              <th>Student Name</th>
-              <th>Exam</th>
-              <th>Score</th>
-              <th>Time</th>
-              <th>Flagged</th>
-              <th>Actions</th>
-            </tr>
+            <tr><th>Date &amp; Time</th><th>Student Name</th><th>Exam</th><th>Score</th><th>Time</th><th>Flagged</th><th>Actions</th></tr>
           </thead>
           <tbody id="logsTableBody"></tbody>
         </table>
@@ -1203,467 +856,179 @@
   <script>
     // =========================================================================
     // FIREBASE CLOUD LOGS & TEACHER PIN CONFIGURATION
-    // Paste your Firebase Web App config below to collect logs from all students
     // =========================================================================
-    const TEACHER_PIN = "1234"; // Change this PIN as needed
+    const TEACHER_PIN = "1234"; // Change this PIN if you want a private teacher code
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBc4FJioz1wIYEn3zmF44tmYh7KA5miC24",
-  authDomain: "examportal-35a51.firebaseapp.com",
-  databaseURL: "https://examportal-35a51-default-rtdb.firebaseio.com",
-  projectId: "examportal-35a51",
-  storageBucket: "examportal-35a51.firebasestorage.app",
-  messagingSenderId: "573512952990",
-  appId: "1:573512952990:web:81a5c1ec2a90ea287e1f8f",
-  measurementId: "G-NNQ33KQNF5"
+      authDomain: "examportal-35a51.firebaseapp.com",
+      databaseURL: "https://examportal-35a51-default-rtdb.firebaseio.com",
+      projectId: "examportal-35a51",
+      storageBucket: "examportal-35a51.firebasestorage.app",
+      messagingSenderId: "573512952990",
+      appId: "1:573512952990:web:81a5c1ec2a90ea287e1f8f",
+      measurementId: "G-NNQ33KQNF5"
     };
 
     // =========================================================================
-    // EXAM DATA CONFIGURATION
-    // Add "गणित व मराठी Paper 1" inside this EXAMS object later!
+    // PASSAGES & POEMS
     // =========================================================================
+    const MARATHI_UTARA_Q1_3 =
+      "पाणी हेच जीवन आहे. पृथ्वीवर मुबलक पाणी असले तरी पिण्यायोग्य गोड्या पाण्याचे प्रमाण अत्यंत मर्यादित आहे. वाढती लोकसंख्या आणि अनियमित पाऊस यामुळे अनेक गावांमध्ये उन्हाळ्यात तीव्र पाणीटंचाई जाणवते. म्हणूनच 'पाणी अडवा, पाणी जिरवा' ही मोहीम आजच्या काळाची गरज बनली आहे. पावसाचे पाणी छतावरून टाकीत साठवणे, शेततळी बांधणे आणि नळाची गळती तात्काळ थांबवणे या छोट्या उपायांनी आपण भविष्यासाठी पाण्याची मोठी बचत करू शकतो.";
+
+    const MARATHI_KAVITA_Q4_5 =
+      "उगवला सूर्य पूर्वेला, पसरला प्रकाश नवा,\nफुलांवरती दवबिंदू, वाहे थंडगार हवा.\nचिवचिवती पक्षी सारे, गाती आनंदाचे गाणे,\nकष्टाविना नाही फळ, हेच जगण्याचे तराणे.";
+
+    const MARATHI_SAMVAD_Q6 =
+      "आई : रोहन, तू संध्याकाळी मैदानावरून आल्यावर थेट ग्रंथालयात का गेलास?\nरोहन : आई, पुढच्या आठवड्यात शाळेत वक्तृत्व स्पर्धा आहे. त्यासाठी डॉ. ए. पी. जे. अब्दुल कलाम यांच्यावरील पुस्तके वाचायला गेलो होतो.\nआई : शाब्बास बाळा! वाचनामुळे विचार समृद्ध होतात आणि आत्मविश्वास वाढतो.";
+
     const READING_PASSAGE_Q23_25 =
       "Reading is one of the most rewarding habits a student can develop. Unlike passive entertainment, reading actively exercises the brain, improves vocabulary, and sharpens concentration. Even twenty minutes of focused reading each day builds patience and deepens understanding across every subject. Students who read regularly also express their thoughts more clearly in both speech and writing.";
 
+    // =========================================================================
+    // EXAM DATA CONFIGURATION — PAPER 1 (25+25, 60 MIN) & PAPER 2 (25+25, 60 MIN)
+    // =========================================================================
     const EXAMS = {
+      paper1: {
+        id: "paper1",
+        title: "गणित व मराठी Paper 1",
+        subtitle: "प्रथम भाषा मराठी (25 प्रश्न) व गणित (25 प्रश्न) — भूमिती व महत्त्वमापन वगळून",
+        durationSeconds: 60 * 60, // 60 minutes (1 hour)
+        marksPerQuestion: 2,
+        sections: [
+          { name: "मराठी", label: "मराठी (1–25)" },
+          { name: "गणित", label: "गणित (26–50)" }
+        ],
+        questions: [
+          // ---------------- SECTION 1: मराठी (Q1 - Q25) ----------------
+          { id: 1, section: "मराठी", passageTitle: "उतारा काळजीपूर्वक वाचा व प्रश्न १ ते ३ ची उत्तरे द्या", passage: MARATHI_UTARA_Q1_3, q: "उताऱ्यानुसार उन्हाळ्यात अनेक गावांमध्ये तीव्र पाणीटंचाई का जाणवते?", options: ["नद्यांना पूर येत असल्यामुळे", "वाढती लोकसंख्या आणि अनियमित पाऊस यामुळे", "शेततळी बांधल्यामुळे", "पावसाचे पाणी साठवल्यामुळे"], ans: 1, exp: "उताऱ्यात स्पष्टपणे दिले आहे की 'वाढती लोकसंख्या आणि अनियमित पाऊस यामुळे अनेक गावांमध्ये उन्हाळ्यात तीव्र पाणीटंचाई जाणवते.'" },
+          { id: 2, section: "मराठी", passageTitle: "उतारा काळजीपूर्वक वाचा व प्रश्न १ ते ३ ची उत्तरे द्या", passage: MARATHI_UTARA_Q1_3, q: "उताऱ्यात आजच्या काळाची गरज म्हणून कोणत्या मोहिमेचा उल्लेख केला आहे?", options: ["झाडे लावा, झाडे जगवा", "स्वच्छ भारत अभियान", "पाणी अडवा, पाणी जिरवा", "अन्न वाचवा मोहीम"], ans: 2, exp: "उताऱ्यात 'पाणी अडवा, पाणी जिरवा' ही मोहीम आजच्या काळाची गरज बनली आहे असे म्हटले आहे." },
+          { id: 3, section: "मराठी", passageTitle: "उतारा काळजीपूर्वक वाचा व प्रश्न १ ते ३ ची उत्तरे द्या", passage: MARATHI_UTARA_Q1_3, q: "पाण्याची बचत करण्यासाठी उताऱ्यात खालीलपैकी कोणता उपाय सांगितलेला नाही?", options: ["छतावरून पावसाचे पाणी टाकीत साठवणे", "शेततळी बांधणे", "नळाची गळती तात्काळ थांबवणे", "समुद्राचे पाणी उकळून वापरणे"], ans: 3, exp: "समुद्राचे पाणी उकळून वापरण्याचा उल्लेख उताऱ्यात केलेला नाही." },
+          { id: 4, section: "मराठी", passageTitle: "कविता वाचा व प्रश्न ४ व ५ ची उत्तरे द्या", passage: MARATHI_KAVITA_Q4_5, q: "कवितेत सकाळच्या वेळी फुलांवर काय दिसत असल्याचे म्हटले आहे?", options: ["पावसाचे थेंब", "दवबिंदू", "फुलपाखरे", "धुके"], ans: 1, exp: "कवितेच्या दुसऱ्या ओळीत 'फुलांवरती दवबिंदू, वाहे थंडगार हवा' असे वर्णन केले आहे." },
+          { id: 5, section: "मराठी", passageTitle: "कविता वाचा व प्रश्न ४ व ५ ची उत्तरे द्या", passage: MARATHI_KAVITA_Q4_5, q: "कवितेच्या शेवटच्या ओळीतून कोणता संदेश मिळतो?", options: ["कष्ट केल्याशिवाय यश किंवा फळ मिळत नाही", "सकाळी उशिरा उठावे", "फक्त गाणी गाऊन वेळ घालवावा", "हवा नेहमी उष्ण असते"], ans: 0, exp: "'कष्टाविना नाही फळ' या ओळीतून कष्टाशिवाय यश मिळत नाही हा संदेश मिळतो." },
+          { id: 6, section: "मराठी", passageTitle: "संवाद वाचा व प्रश्न ६ चे उत्तर द्या", passage: MARATHI_SAMVAD_Q6, q: "संवादानुसार रोहन ग्रंथालयात कशासाठी गेला होता?", options: ["मित्राशी खेळण्यासाठी", "चित्रकला स्पर्धेसाठी", "वक्तृत्व स्पर्धेसाठी डॉ. अब्दुल कलाम यांच्यावरील पुस्तके वाचण्यासाठी", "गणिताचा गृहपाठ करण्यासाठी"], ans: 2, exp: "रोहन वक्तृत्व स्पर्धेच्या तयारीसाठी डॉ. ए. पी. जे. अब्दुल कलाम यांच्यावरील पुस्तके वाचायला ग्रंथालयात गेला होता." },
+          { id: 7, section: "मराठी", q: "'पर्वत' या शब्दाचा योग्य समानार्थी शब्द कोणता?", options: ["नग", "सरिता", "वारा", "गगन"], ans: 0, exp: "पर्वत चे समानार्थी शब्द : नग, गिरी, अचल, शैल. (सरिता = नदी, गगन = आकाश)." },
+          { id: 8, section: "मराठी", q: "'कृत्रिम' या शब्दाचा योग्य विरुद्धार्थी शब्द निवडा:", options: ["नैसर्गिक", "आधुनिक", "कठीण", "तात्पुरते"], ans: 0, exp: "'कृत्रिम' (मानवनिर्मित) याचा अचूक विरुद्धार्थी शब्द 'नैसर्गिक' आहे." },
+          { id: 9, section: "मराठी", q: "खालीलपैकी शुद्धलेखनाच्या दृष्टीने अचूक शब्द कोणता?", options: ["आशिर्वाद", "आशीर्वाद", "आशीवार्द", "अशीर्वाद"], ans: 1, exp: "'आशीर्वाद' (दीर्घ 'शी' आणि 'वा' वर रफार) हे शुद्ध रूप आहे." },
+          { id: 10, section: "मराठी", q: "'केलेले उपकार जाणणारा' या शब्दसमूहाबद्दल एक शब्द निवडा:", options: ["कृतघ्न", "कृतज्ञ", "दयाळू", "परोपकारी"], ans: 1, exp: "केलेले उपकार जाणणारा म्हणजे 'कृतज्ञ', तर उपकार न जाणणारा म्हणजे 'कृतघ्न'." },
+          { id: 11, section: "मराठी", q: "'उखळ पांढरे होणे' या वाक्प्रचाराचा योग्य अर्थ कोणता?", options: ["खूप नुकसान होणे", "पुष्कळ फायदा किंवा लाभ होणे", "राग अनावर होणे", "चूक लक्षात येणे"], ans: 1, exp: "'उखळ पांढरे होणे' म्हणजे पुष्कळ फायदा किंवा खूप आर्थिक लाभ होणे." },
+          { id: 12, section: "मराठी", q: "'अति तेथे माती' या म्हणीचा योग्य अर्थ कोणता?", options: ["कोणत्याही गोष्टीचा अतिरेक वाईट असतो", "मातीतून सोने पिकते", "मेहनतीचे फळ गोड असते", "एकजुटीने काम पूर्ण होते"], ans: 0, exp: "कोणत्याही गोष्टीचा अतिरेक केल्यास शेवटी नुकसान होते, असा या म्हणीचा अर्थ आहे." },
+          { id: 13, section: "मराठी", q: "मराठी वर्णमालेतील 'स्वरादी' कोणते आहेत?", options: ["अं, अः", "अ, आ", "क, ख", "य, र"], ans: 0, exp: "'अं' (अनुस्वार) आणि 'अः' (विसर्ग) यांना स्वरादी म्हणतात, कारण त्यांच्या उच्चारापूर्वी स्वर येतो." },
+          { id: 14, section: "मराठी", q: "'सूर्य + अस्त' या शब्दांची योग्य स्वरसंधी कोणती?", options: ["सूर्यास्त", "सूर्यस्त", "सूर्योस्त", "सूर्यआस्त"], ans: 0, exp: "अ + अ = आ (सजातीय दीर्घत्व स्वरसंधी): सूर्य + अस्त = सूर्यास्त." },
+          { id: 15, section: "मराठी", q: "'सत् + जन' या व्यंजनसंधीतून कोणता शब्द तयार होतो?", options: ["सतजन", "सज्जन", "सदजन", "संजन"], ans: 1, exp: "'त्' पुढे 'ज' आल्यास 'त्' चा 'ज्' होतो: सत् + जन = सज्जन." },
+          { id: 16, section: "मराठी", q: "'साहिलने गोड आंबा खाल्ला.' या वाक्यातील 'गोड' हा शब्द शब्दाच्या कोणत्या जातीचा आहे?", options: ["नाम", "सर्वनाम", "विशेषण", "क्रियापद"], ans: 2, exp: "'गोड' हा शब्द 'आंबा' या नामाबद्दल विशेष माहिती सांगतो, म्हणून ते विशेषण आहे." },
+          { id: 17, section: "मराठी", q: "'मी अभ्यास केला, पण पाऊस आल्यामुळे शाळेत जाता आले नाही.' या वाक्यातील 'पण' हे कोणते अव्यय आहे?", options: ["शब्दयोगी अव्यय", "उभयान्वयी अव्यय", "केवलप्रयोगी अव्यय", "क्रियाविशेषण अव्यय"], ans: 1, exp: "'पण' हा शब्द दोन वाक्यांना जोडतो, म्हणून ते (न्यूनत्वबोधक) उभयान्वयी अव्यय आहे." },
+          { id: 18, section: "मराठी", q: "'कवी' या पुल्लिंगी शब्दाचे योग्य स्त्रीलिंगी रूप कोणते?", options: ["कवयित्री", "कवियित्री", "कवित्री", "कवीणी"], ans: 0, exp: "'कवी' चे शुद्ध स्त्रीलिंगी रूप 'कवयित्री' असे होते." },
+          { id: 19, section: "मराठी", q: "खालीलपैकी कोणत्या शब्दाचे एकवचन व अनेकवचन सारखेच राहते?", options: ["पुस्तक", "फूल", "वाघ", "मुलगी"], ans: 2, exp: "'एक वाघ — अनेक वाघ' असे रूप सारखेच राहते (पुस्तक-पुस्तके, फूल-फुले, मुलगी-मुली)." },
+          { id: 20, section: "मराठी", q: "'मुलाने चेंडू बॅटने मारला.' या वाक्यातील 'बॅटने' या शब्दाची विभक्ती कोणती?", options: ["प्रथमा", "द्वितीया", "तृतीया", "सप्तमी"], ans: 2, exp: "'ने' हा तृतीया विभक्तीचा एकवचनी प्रत्यय असून त्याचा कारक अर्थ 'करण' (साधन) आहे." },
+          { id: 21, section: "मराठी", q: "'राम आंबा खातो.' या वाक्याचा प्रयोग ओळखा:", options: ["कर्तरी प्रयोग", "कर्मणी प्रयोग", "भावे प्रयोग", "अकर्मक भावे प्रयोग"], ans: 0, exp: "कर्ता (राम) प्रथमांत आहे व कर्त्याच्या लिंगानुसार क्रियापद बदलते ('सीता आंबा खाते'), म्हणून हा सकर्मक कर्तरी प्रयोग आहे." },
+          { id: 22, section: "मराठी", q: "'जेव्हा पाऊस पडतो, तेव्हा मोर नाचतात.' हे कोणत्या प्रकारचे वाक्य आहे?", options: ["केवल वाक्य", "संयुक्त वाक्य", "मिश्र वाक्य", "आज्ञार्थी वाक्य"], ans: 2, exp: "यात एक प्रधान वाक्य व एक गौण वाक्य 'जेव्हा...तेव्हा' या गौणत्वसूचक उभयान्वयी अव्ययाने जोडले आहे, म्हणून हे मिश्र वाक्य आहे." },
+          { id: 23, section: "मराठी", q: "'अरेरे! किती वाईट घटना घडली.' या वाक्यात 'अरेरे' नंतर वापरलेले (!) हे कोणते विरामचिन्ह आहे?", options: ["प्रश्नचिन्ह", "उद्गारचिन्ह", "अर्धविराम", "अपूर्णविराम"], ans: 1, exp: "मनातील तीव्र भावना (दुःख, आनंद, आश्चर्य) व्यक्त करताना (!) उद्गारचिन्ह वापरतात." },
+          { id: 24, section: "मराठी", q: "'मुलांनो, नेहमी खरे बोला.' या वाक्यातील क्रियापदाचा अर्थ कोणता?", options: ["स्वार्थ", "आज्ञार्थ", "विध्यर्थ", "संकेतार्थ"], ans: 1, exp: "आज्ञा, उपदेश किंवा विनंती व्यक्त करणाऱ्या क्रियापदाचा अर्थ 'आज्ञार्थ' असतो." },
+          { id: 25, section: "मराठी", q: "मराठी साहित्यात 'बालकवी' या टोपण नावाने कोणत्या कवीला ओळखले जाते?", options: ["त्र्यंबक बापूजी ठोंबरे", "कृष्णाजी केशव दामले", "विष्णू वामन शिरवाडकर", "प्रल्हाद केशव अत्रे"], ans: 0, exp: "त्र्यंबक बापूजी ठोंबरे यांना 'बालकवी' म्हणतात. (केशवसुत = कृ. के. दामले, कुसुमाग्रज = वि. वा. शिरवाडकर)." },
+
+          // ---------------- SECTION 2: गणित (Q26 - Q50) ----------------
+          // 1. संख्याज्ञान (Q26 - Q30)
+          { id: 26, section: "गणित", q: "1 ते 30 या संख्यांमध्ये एकूण किती मूळ संख्या (Prime Numbers) आहेत?", options: ["9", "10", "11", "12"], ans: 1, exp: "1 ते 30 मधील मूळ संख्या: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 — एकूण 10 संख्या." },
+          { id: 27, section: "गणित", q: "'XLIX' ही रोमन संख्या आंतरराष्ट्रीय संख्याचिन्हांमध्ये कशी लिहाल?", options: ["41", "49", "59", "69"], ans: 1, exp: "XL = 40 आणि IX = 9, म्हणून XLIX = 40 + 9 = 49." },
+          { id: 28, section: "गणित", q: "पाया 8 असलेली त्रिकोणी संख्या कोणती?", options: ["28", "32", "36", "45"], ans: 2, exp: "त्रिकोणी संख्या = पाया × (पाया + 1) ÷ 2 = (8 × 9) ÷ 2 = 36." },
+          { id: 29, section: "गणित", q: "सोडवा: (-5/6) + (7/12) = किती?", options: ["-1/4", "1/4", "-1/6", "1/12"], ans: 0, exp: "छेद समान केल्यास: (-10/12) + (7/12) = -3/12 = -1/4." },
+          { id: 30, section: "गणित", q: "खालीलपैकी 'सहमूळ संख्यांची' (Co-prime Numbers) जोडी कोणती?", options: ["(6, 9)", "(12, 18)", "(8, 15)", "(14, 21)"], ans: 2, exp: "ज्या दोन संख्यांचा सामायिक विभाजक फक्त 1 असतो त्यांना सहमूळ संख्या म्हणतात. 8 आणि 15 यांचा मसावि 1 आहे." },
+
+          // 2. संख्यांवरील क्रिया (Q31 - Q36)
+          { id: 31, section: "गणित", q: "'54*2' या चार अंकी संख्येला 9 ने नि:शेष भाग जाण्यासाठी '*' च्या जागी कोणता अंक येईल?", options: ["5", "6", "7", "8"], ans: 2, exp: "9 ची विभाज्यतेची कसोटी: अंकांची बेरीज 9 च्या पटीत हवी. 5 + 4 + 2 = 11; 11 + 7 = 18 (9 ने विभाज्य), म्हणून * = 7." },
+          { id: 32, section: "गणित", q: "किंमत काढा: √196 + √225 = किती?", options: ["27", "29", "31", "33"], ans: 1, exp: "√196 = 14 आणि √225 = 15, म्हणून 14 + 15 = 29." },
+          { id: 33, section: "गणित", q: "सोडवा: ∛343 + 4³ = किती?", options: ["67", "71", "73", "81"], ans: 1, exp: "∛343 = 7 आणि 4³ = 64, म्हणून 7 + 64 = 71." },
+          { id: 34, section: "गणित", q: "दोन संख्यांचा मसावि 6 व लसावि 72 आहे. त्यांपैकी एक संख्या 18 असल्यास, दुसरी संख्या कोणती?", options: ["12", "20", "24", "36"], ans: 2, exp: "दुसरी संख्या = (मसावि × लसावि) ÷ पहिली संख्या = (6 × 72) ÷ 18 = 24." },
+          { id: 35, section: "गणित", q: "घातांकाचे नियम वापरून किंमत काढा: (2³ × 2⁴) ÷ 2⁵ = किती?", options: ["2", "4", "8", "16"], ans: 1, exp: "2^(3+4-5) = 2² = 4." },
+          { id: 36, section: "गणित", q: "एक काम 12 मजुरांना पूर्ण करण्यासाठी 10 दिवस लागतात, तर तेच काम 15 मजूर किती दिवसांत पूर्ण करतील?", options: ["6 दिवस", "8 दिवस", "9 दिवस", "12 दिवस"], ans: 1, exp: "व्यस्त चलनानुसार: (12 × 10) ÷ 15 = 120 ÷ 15 = 8 दिवस." },
+
+          // 3. सांख्यिकी (Q37 - Q39)
+          { id: 37, section: "गणित", q: "पाच विद्यार्थ्यांना गणितात मिळालेले गुण 72, 80, 68, 85, 75 आहेत, तर त्यांच्या गुणांचे मध्यमान (Mean) किती?", options: ["74", "75", "76", "78"], ans: 2, exp: "मध्यमान = (72 + 80 + 68 + 85 + 75) ÷ 5 = 380 ÷ 5 = 76." },
+          { id: 38, section: "गणित", q: "वारंवारता सारणीत 5 चा एक पूर्ण ताळ्याचा गट (|||| वर आडवी रेघ) आणि त्यापुढे 3 उभ्या रेषा (|||) असतील, तर ती वारंवारता किती दर्शवते?", options: ["7", "8", "9", "13"], ans: 1, exp: "एक पूर्ण ताळ्याचा गट = 5 आणि अतिरिक्त 3 रेषा = 3, म्हणून 5 + 3 = 8." },
+          { id: 39, section: "गणित", q: "एका स्तंभालेखावर Y-अक्षावर '1 सेमी = 20 विद्यार्थी' असे प्रमाण घेतले आहे. तर 4.5 सेमी उंचीचा स्तंभ किती विद्यार्थी दर्शवेल?", options: ["80", "85", "90", "95"], ans: 2, exp: "विद्यार्थी संख्या = 4.5 × 20 = 90 विद्यार्थी." },
+
+          // 4. व्यावहारिक गणित (Q40 - Q45)
+          { id: 40, section: "गणित", q: "600 चे 15% म्हणजे किती?", options: ["75", "80", "90", "95"], ans: 2, exp: "600 × (15 / 100) = 6 × 15 = 90." },
+          { id: 41, section: "गणित", q: "अदितीला 40 पैकी 34 गुण मिळाले, तर तिला शेकडा किती टक्के गुण मिळाले?", options: ["80%", "82%", "85%", "88%"], ans: 2, exp: "टक्केवारी = (34 / 40) × 100 = 85%." },
+          { id: 42, section: "गणित", q: "₹4000 मुद्दलावर द.सा.द.शे. 8 दराने 3 वर्षांचे सरळव्याज किती होईल?", options: ["₹840", "₹960", "₹1020", "₹1200"], ans: 1, exp: "सरळव्याज = (मुद्दल × दर × काळ) ÷ 100 = (4000 × 8 × 3) ÷ 100 = ₹960." },
+          { id: 43, section: "गणित", q: "₹3000 ला खरेदी केलेली एक सायकल ₹3450 ला विकली, तर शेकडा नफा किती झाला?", options: ["12%", "14%", "15%", "18%"], ans: 2, exp: "नफा = 3450 - 3000 = ₹450; शेकडा नफा = (450 / 3000) × 100 = 15%." },
+          { id: 44, section: "गणित", q: "एका ड्रेसची छापील किंमत ₹800 असून दुकानदाराने त्यावर 12% सूट (रिबेट) दिली, तर तो ड्रेस ग्राहकास किती रुपयांना मिळेल?", options: ["₹688", "₹704", "₹712", "₹720"], ans: 1, exp: "सूट = 800 चे 12% = ₹96; विक्री किंमत = 800 - 96 = ₹704." },
+          { id: 45, section: "गणित", q: "एका दलालाने ₹50,000 किमतीचा माल विकून दिला व त्यावर 2% दलाली (कमिशन) घेतली, तर त्याला किती रुपये दलाली मिळाली?", options: ["₹500", "₹800", "₹1000", "₹2000"], ans: 2, exp: "दलाली = 50,000 × (2 / 100) = ₹1000." },
+
+          // 5. बीजगणित (Q46 - Q50)
+          { id: 46, section: "गणित", q: "बेरीज करा: (4x + 5y) + (3x - 3y) = किती?", options: ["7x + 2y", "7x - 2y", "7x + 8y", "x + 2y"], ans: 0, exp: "(4x + 3x) + (5y - 3y) = 7x + 2y." },
+          { id: 47, section: "गणित", q: "जर x = 3 आणि y = 2 असेल, तर 4x² - 3y या बैजिक राशीची किंमत किती?", options: ["24", "30", "36", "42"], ans: 1, exp: "4(3²) - 3(2) = 4(9) - 6 = 36 - 6 = 30." },
+          { id: 48, section: "गणित", q: "अवयव पाडा: x² - 25 = ?", options: ["(x - 5)²", "(x + 5)²", "(x + 5)(x - 5)", "(x + 25)(x - 1)"], ans: 2, exp: "a² - b² = (a + b)(a - b) या सूत्रानुसार: x² - 5² = (x + 5)(x - 5)." },
+          { id: 49, section: "गणित", q: "वर्गविस्तार करा: (a + 4)² = ?", options: ["a² + 16", "a² + 4a + 16", "a² + 8a + 16", "a² + 8a + 8"], ans: 2, exp: "(a + b)² = a² + 2ab + b² नुसार: a² + 2(a)(4) + 4² = a² + 8a + 16." },
+          { id: 50, section: "गणित", q: "समीकरण सोडवा: 3x - 7 = 14, तर x = किती?", options: ["5", "6", "7", "8"], ans: 2, exp: "3x = 14 + 7 = 21 ⇒ x = 21 ÷ 3 = 7." }
+        ]
+      },
+
       paper2: {
         id: "paper2",
         title: "ईंग्रजी व बुद्धिमत्ता चाचणी Paper 2",
         subtitle: "English Language (25 Qs) & Intelligence Test / बुद्धिमत्ता चाचणी (25 Qs)",
-        durationSeconds: 60 * 60, // 60 minutes
+        durationSeconds: 60 * 60, // 60 minutes (1 hour)
         marksPerQuestion: 2,
+        sections: [
+          { name: "English", label: "English (1–25)" },
+          { name: "बुद्धिमत्ता चाचणी", label: "बुद्धिमत्ता चाचणी (26–50)" }
+        ],
         questions: [
           // ---------------- SECTION 1: ENGLISH (Q1 - Q25) ----------------
-          {
-            id: 1,
-            section: "English",
-            q: "Choose the correct antonym (opposite word) for 'ABUNDANT':",
-            options: ["Plentiful", "Scarce", "Generous", "Ample"],
-            ans: 1,
-            exp: "'Abundant' means existing in large quantities; its opposite is 'Scarce' (insufficient or rare)."
-          },
-          {
-            id: 2,
-            section: "English",
-            q: "Choose the word closest in meaning (synonym) to 'RELUCTANT':",
-            options: ["Eager", "Unwilling", "Confident", "Cheerful"],
-            ans: 1,
-            exp: "'Reluctant' means hesitant or unwilling to do something."
-          },
-          {
-            id: 3,
-            section: "English",
-            q: "Select the correct one-word substitution: 'A person who always looks at the bright side of things.'",
-            options: ["Pessimist", "Optimist", "Pacifist", "Botanist"],
-            ans: 1,
-            exp: "An 'Optimist' expects good outcomes and looks at the bright side of life."
-          },
-          {
-            id: 4,
-            section: "English",
-            q: "What is the meaning of the idiom 'Once in a blue moon'?",
-            options: ["Every night", "Very rarely", "In bright moonlight", "Without any warning"],
-            ans: 1,
-            exp: "'Once in a blue moon' means an event that happens very rarely."
-          },
-          {
-            id: 5,
-            section: "English",
-            q: "Identify the correctly spelt word:",
-            options: ["Accomodate", "Acommodate", "Accommodate", "Accommodete"],
-            ans: 2,
-            exp: "'Accommodate' has double 'c' and double 'm'."
-          },
-          {
-            id: 6,
-            section: "English",
-            q: "Fill in the blank with the appropriate preposition:\nShe is very fond _____ classical music.",
-            options: ["with", "for", "of", "at"],
-            ans: 2,
-            exp: "The adjective 'fond' is always followed by the preposition 'of'."
-          },
-          {
-            id: 7,
-            section: "English",
-            q: "Choose the correct article to complete the sentence:\nMr. Deshmukh is _____ honest and hardworking officer.",
-            options: ["a", "an", "the", "no article"],
-            ans: 1,
-            exp: "'Honest' begins with a silent 'h' and a vowel sound (/ɒ/), so 'an' is used."
-          },
-          {
-            id: 8,
-            section: "English",
-            q: "Choose the correct verb form:\nBy the time we reached the railway station, the train _____.",
-            options: ["leaves", "has left", "had left", "will leave"],
-            ans: 2,
-            exp: "When two actions occur in the past, the earlier action takes the Past Perfect tense ('had left')."
-          },
-          {
-            id: 9,
-            section: "English",
-            q: "Add the correct question tag:\nLet us go for a morning walk, _____?",
-            options: ["will we", "shall we", "don't we", "aren't we"],
-            ans: 1,
-            exp: "Sentences starting with 'Let us / Let's' take 'shall we?' as the question tag."
-          },
-          {
-            id: 10,
-            section: "English",
-            q: "Change into Passive Voice:\n'The gardener waters the plants every morning.'",
-            options: [
-              "The plants were watered by the gardener every morning.",
-              "The plants are watered by the gardener every morning.",
-              "The plants are being watered by the gardener every morning.",
-              "The plants have been watered by the gardener every morning."
-            ],
-            ans: 1,
-            exp: "Simple Present Active ('waters') changes to 'are watered' in Passive Voice."
-          },
-          {
-            id: 11,
-            section: "English",
-            q: "Convert into Indirect Speech:\nRohan said, \"I am reading an interesting novel.\"",
-            options: [
-              "Rohan said that he is reading an interesting novel.",
-              "Rohan said that he was reading an interesting novel.",
-              "Rohan said that I was reading an interesting novel.",
-              "Rohan says that he was reading an interesting novel."
-            ],
-            ans: 1,
-            exp: "Present Continuous ('am reading') changes to Past Continuous ('was reading') and 'I' becomes 'he'."
-          },
-          {
-            id: 12,
-            section: "English",
-            q: "Fill in the blank with the correct degree of adjective:\nMount Everest is the _____ mountain peak in the world.",
-            options: ["high", "higher", "highest", "most high"],
-            ans: 2,
-            exp: "The definite article 'the' before the blank indicates the Superlative degree ('highest')."
-          },
-          {
-            id: 13,
-            section: "English",
-            q: "Identify the part of speech of the underlined/quoted word:\nShe spoke 'softly' to the frightened child.",
-            options: ["Adjective", "Adverb", "Preposition", "Conjunction"],
-            ans: 1,
-            exp: "'Softly' modifies the verb 'spoke' by telling how she spoke, so it is an Adverb."
-          },
-          {
-            id: 14,
-            section: "English",
-            q: "Choose the correct conjunction:\nWork hard _____ you will not win the scholarship.",
-            options: ["and", "or", "so", "because"],
-            ans: 1,
-            exp: "'Or' (meaning otherwise) connects the condition and the negative consequence."
-          },
-          {
-            id: 15,
-            section: "English",
-            q: "Choose the correct word to complete the sentence:\nThe ship set _____ early in the morning across the Arabian Sea.",
-            options: ["sale", "sail", "cell", "seal"],
-            ans: 1,
-            exp: "'Set sail' is the standard phrase meaning to begin a voyage by ship."
-          },
-          {
-            id: 16,
-            section: "English",
-            q: "Select the correct collective noun:\nA _____ of wolves was spotted near the edge of the forest.",
-            options: ["flock", "herd", "pack", "swarm"],
-            ans: 2,
-            exp: "A group of wolves is called a 'pack'."
-          },
-          {
-            id: 17,
-            section: "English",
-            q: "What is the feminine gender of 'Nephew'?",
-            options: ["Niece", "Aunt", "Cousin", "Duchess"],
-            ans: 0,
-            exp: "The feminine counterpart of 'Nephew' is 'Niece'."
-          },
-          {
-            id: 18,
-            section: "English",
-            q: "Choose the correct plural form of 'Phenomenon':",
-            options: ["Phenomenons", "Phenomena", "Phenomenas", "Phenomenon"],
-            ans: 1,
-            exp: "'Phenomenon' is a Greek-origin noun whose plural is 'Phenomena'."
-          },
-          {
-            id: 19,
-            section: "English",
-            q: "Which prefix forms the correct opposite of the word 'Regular'?",
-            options: ["Un-", "Dis-", "Ir-", "Im-"],
-            ans: 2,
-            exp: "Words beginning with 'r' typically take the prefix 'ir-' ('Irregular')."
-          },
-          {
-            id: 20,
-            section: "English",
-            q: "Identify the type of sentence:\n'Although it was raining heavily, the players continued the match.'",
-            options: ["Simple sentence", "Compound sentence", "Complex sentence", "Imperative sentence"],
-            ans: 2,
-            exp: "It has one dependent clause ('Although it was raining heavily') and one main clause, making it a Complex sentence."
-          },
-          {
-            id: 21,
-            section: "English",
-            q: "Choose the correctly punctuated sentence:",
-            options: [
-              "where are you going asked mother.",
-              "\"Where are you going?\" asked Mother.",
-              "\"Where are you going\" asked Mother?",
-              "\"where are you going?\" Asked mother."
-            ],
-            ans: 1,
-            exp: "Direct questions inside quotation marks start with a capital letter and end with a question mark inside the quotes."
-          },
-          {
-            id: 22,
-            section: "English",
-            q: "Identify the figure of speech in:\n'The camel is the ship of the desert.'",
-            options: ["Simile", "Metaphor", "Alliteration", "Personification"],
-            ans: 1,
-            exp: "It directly compares the camel to a ship without using 'like' or 'as', which is a Metaphor."
-          },
-          {
-            id: 23,
-            section: "English",
-            passage: READING_PASSAGE_Q23_25,
-            q: "According to the passage, how is reading different from passive entertainment?",
-            options: [
-              "It requires expensive books",
-              "It actively exercises the brain and sharpens concentration",
-              "It takes several hours every day",
-              "It only helps in English grammar"
-            ],
-            ans: 1,
-            exp: "The passage states that reading actively exercises the brain, improves vocabulary, and sharpens concentration."
-          },
-          {
-            id: 24,
-            section: "English",
-            passage: READING_PASSAGE_Q23_25,
-            q: "How much daily focused reading does the passage recommend?",
-            options: ["Ten minutes", "Twenty minutes", "One hour", "Two hours"],
-            ans: 1,
-            exp: "The passage mentions: 'Even twenty minutes of focused reading each day builds patience...'"
-          },
-          {
-            id: 25,
-            section: "English",
-            passage: READING_PASSAGE_Q23_25,
-            q: "Which word in the passage means 'the ability to give full attention to one thing'?",
-            options: ["Patience", "Entertainment", "Concentration", "Vocabulary"],
-            ans: 2,
-            exp: "'Concentration' refers to focusing one's attention on a task."
-          },
+          { id: 1, section: "English", q: "Choose the correct antonym (opposite word) for 'ABUNDANT':", options: ["Plentiful", "Scarce", "Generous", "Ample"], ans: 1, exp: "'Abundant' means existing in large quantities; its opposite is 'Scarce' (insufficient or rare)." },
+          { id: 2, section: "English", q: "Choose the word closest in meaning (synonym) to 'RELUCTANT':", options: ["Eager", "Unwilling", "Confident", "Cheerful"], ans: 1, exp: "'Reluctant' means hesitant or unwilling to do something." },
+          { id: 3, section: "English", q: "Select the correct one-word substitution: 'A person who always looks at the bright side of things.'", options: ["Pessimist", "Optimist", "Pacifist", "Botanist"], ans: 1, exp: "An 'Optimist' expects good outcomes and looks at the bright side of life." },
+          { id: 4, section: "English", q: "What is the meaning of the idiom 'Once in a blue moon'?", options: ["Every night", "Very rarely", "In bright moonlight", "Without any warning"], ans: 1, exp: "'Once in a blue moon' means an event that happens very rarely." },
+          { id: 5, section: "English", q: "Identify the correctly spelt word:", options: ["Accomodate", "Acommodate", "Accommodate", "Accommodete"], ans: 2, exp: "'Accommodate' has double 'c' and double 'm'." },
+          { id: 6, section: "English", q: "Fill in the blank with the appropriate preposition:\nShe is very fond _____ classical music.", options: ["with", "for", "of", "at"], ans: 2, exp: "The adjective 'fond' is always followed by the preposition 'of'." },
+          { id: 7, section: "English", q: "Choose the correct article to complete the sentence:\nMr. Deshmukh is _____ honest and hardworking officer.", options: ["a", "an", "the", "no article"], ans: 1, exp: "'Honest' begins with a silent 'h' and a vowel sound (/ɒ/), so 'an' is used." },
+          { id: 8, section: "English", q: "Choose the correct verb form:\nBy the time we reached the railway station, the train _____.", options: ["leaves", "has left", "had left", "will leave"], ans: 2, exp: "When two actions occur in the past, the earlier action takes the Past Perfect tense ('had left')." },
+          { id: 9, section: "English", q: "Add the correct question tag:\nLet us go for a morning walk, _____?", options: ["will we", "shall we", "don't we", "aren't we"], ans: 1, exp: "Sentences starting with 'Let us / Let's' take 'shall we?' as the question tag." },
+          { id: 10, section: "English", q: "Change into Passive Voice:\n'The gardener waters the plants every morning.'", options: ["The plants were watered by the gardener every morning.", "The plants are watered by the gardener every morning.", "The plants are being watered by the gardener every morning.", "The plants have been watered by the gardener every morning."], ans: 1, exp: "Simple Present Active ('waters') changes to 'are watered' in Passive Voice." },
+          { id: 11, section: "English", q: "Convert into Indirect Speech:\nRohan said, \"I am reading an interesting novel.\"", options: ["Rohan said that he is reading an interesting novel.", "Rohan said that he was reading an interesting novel.", "Rohan said that I was reading an interesting novel.", "Rohan says that he was reading an interesting novel."], ans: 1, exp: "Present Continuous ('am reading') changes to Past Continuous ('was reading') and 'I' becomes 'he'." },
+          { id: 12, section: "English", q: "Fill in the blank with the correct degree of adjective:\nMount Everest is the _____ mountain peak in the world.", options: ["high", "higher", "highest", "most high"], ans: 2, exp: "The definite article 'the' before the blank indicates the Superlative degree ('highest')." },
+          { id: 13, section: "English", q: "Identify the part of speech of the underlined/quoted word:\nShe spoke 'softly' to the frightened child.", options: ["Adjective", "Adverb", "Preposition", "Conjunction"], ans: 1, exp: "'Softly' modifies the verb 'spoke' by telling how she spoke, so it is an Adverb." },
+          { id: 14, section: "English", q: "Choose the correct conjunction:\nWork hard _____ you will not win the scholarship.", options: ["and", "or", "so", "because"], ans: 1, exp: "'Or' (meaning otherwise) connects the condition and the negative consequence." },
+          { id: 15, section: "English", q: "Choose the correct word to complete the sentence:\nThe ship set _____ early in the morning across the Arabian Sea.", options: ["sale", "sail", "cell", "seal"], ans: 1, exp: "'Set sail' is the standard phrase meaning to begin a voyage by ship." },
+          { id: 16, section: "English", q: "Select the correct collective noun:\nA _____ of wolves was spotted near the edge of the forest.", options: ["flock", "herd", "pack", "swarm"], ans: 2, exp: "A group of wolves is called a 'pack'." },
+          { id: 17, section: "English", q: "What is the feminine gender of 'Nephew'?", options: ["Niece", "Aunt", "Cousin", "Duchess"], ans: 0, exp: "The feminine counterpart of 'Nephew' is 'Niece'." },
+          { id: 18, section: "English", q: "Choose the correct plural form of 'Phenomenon':", options: ["Phenomenons", "Phenomena", "Phenomenas", "Phenomenon"], ans: 1, exp: "'Phenomenon' is a Greek-origin noun whose plural is 'Phenomena'." },
+          { id: 19, section: "English", q: "Which prefix forms the correct opposite of the word 'Regular'?", options: ["Un-", "Dis-", "Ir-", "Im-"], ans: 2, exp: "Words beginning with 'r' typically take the prefix 'ir-' ('Irregular')." },
+          { id: 20, section: "English", q: "Identify the type of sentence:\n'Although it was raining heavily, the players continued the match.'", options: ["Simple sentence", "Compound sentence", "Complex sentence", "Imperative sentence"], ans: 2, exp: "It has one dependent clause ('Although it was raining heavily') and one main clause, making it a Complex sentence." },
+          { id: 21, section: "English", q: "Choose the correctly punctuated sentence:", options: ["where are you going asked mother.", "\"Where are you going?\" asked Mother.", "\"Where are you going\" asked Mother?", "\"where are you going?\" Asked mother."], ans: 1, exp: "Direct questions inside quotation marks start with a capital letter and end with a question mark inside the quotes." },
+          { id: 22, section: "English", q: "Identify the figure of speech in:\n'The camel is the ship of the desert.'", options: ["Simile", "Metaphor", "Alliteration", "Personification"], ans: 1, exp: "It directly compares the camel to a ship without using 'like' or 'as', which is a Metaphor." },
+          { id: 23, section: "English", passageTitle: "Reading Passage (Q23 – Q25)", passage: READING_PASSAGE_Q23_25, q: "According to the passage, how is reading different from passive entertainment?", options: ["It requires expensive books", "It actively exercises the brain and sharpens concentration", "It takes several hours every day", "It only helps in English grammar"], ans: 1, exp: "The passage states that reading actively exercises the brain, improves vocabulary, and sharpens concentration." },
+          { id: 24, section: "English", passageTitle: "Reading Passage (Q23 – Q25)", passage: READING_PASSAGE_Q23_25, q: "How much daily focused reading does the passage recommend?", options: ["Ten minutes", "Twenty minutes", "One hour", "Two hours"], ans: 1, exp: "The passage mentions: 'Even twenty minutes of focused reading each day builds patience...'" },
+          { id: 25, section: "English", passageTitle: "Reading Passage (Q23 – Q25)", passage: READING_PASSAGE_Q23_25, q: "Which word in the passage means 'the ability to give full attention to one thing'?", options: ["Patience", "Entertainment", "Concentration", "Vocabulary"], ans: 2, exp: "'Concentration' refers to focusing one's attention on a task." },
 
           // ---------------- SECTION 2: बुद्धिमत्ता चाचणी (Q26 - Q50) ----------------
-          {
-            id: 26,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "पुढील संख्यामालिकेतील प्रश्नचिन्हाच्या (?) जागी कोणती संख्या येईल?\n2, 6, 12, 20, 30, ?",
-            options: ["40", "42", "44", "48"],
-            ans: 1,
-            exp: "क्रम: 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, म्हणून 6×7 = 42."
-          },
-          {
-            id: 27,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "संख्यामालिका पूर्ण करा:\n5, 11, 23, 47, 95, ?",
-            options: ["189", "190", "191", "193"],
-            ans: 2,
-            exp: "प्रत्येक संख्येची दुप्पट करून 1 मिळवला आहे: (95 × 2) + 1 = 190 + 1 = 191."
-          },
-          {
-            id: 28,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "अक्षरमालिका पूर्ण करा:\nB, E, H, K, N, ?",
-            options: ["P", "Q", "R", "S"],
-            ans: 1,
-            exp: "प्रत्येक अक्षराच्या पुढे +3 अक्षरे घेतली आहेत: N (14) + 3 = 17 वे अक्षर 'Q'."
-          },
-          {
-            id: 29,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "पहिल्या दोन पदांतील संबंध ओळखून प्रश्नचिन्हाच्या जागी योग्य पर्याय निवडा:\n7 : 56 :: 9 : ?",
-            options: ["81", "90", "72", "99"],
-            ans: 1,
-            exp: "n × (n + 1) हा नियम आहे: 7 × 8 = 56, त्याचप्रमाणे 9 × 10 = 90."
-          },
-          {
-            id: 30,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "योग्य सहसंबंध ओळखा:\nपुस्तक : लेखक :: चित्र : ?",
-            options: ["रंग", "कागद", "चित्रकार", "प्रदर्शन"],
-            ans: 2,
-            exp: "पुस्तक लिहिणारा 'लेखक' असतो, तर चित्र काढणारा 'चित्रकार' असतो."
-          },
-          {
-            id: 31,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "गटात न बसणारे (विसंगत) पद ओळखा:\n27, 64, 125, 144",
-            options: ["27", "64", "125", "144"],
-            ans: 3,
-            exp: "27 (3³), 64 (4³), 125 (5³) या पूर्ण घन संख्या आहेत, तर 144 (12²) ही वर्ग संख्या आहे."
-          },
-          {
-            id: 32,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "गटात न बसणारा शब्द ओळखा:\nतांबे, लोखंड, पितळ, अ‍ॅल्युमिनियम",
-            options: ["तांबे", "लोखंड", "पितळ", "अ‍ॅल्युमिनियम"],
-            ans: 2,
-            exp: "तांबे, लोखंड आणि अ‍ॅल्युमिनियम हे मूळ धातू आहेत, तर 'पितळ' हा संमिश्र धातू (Alloy) आहे."
-          },
-          {
-            id: 33,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "एका सांकेतिक भाषेत CAT हा शब्द FDW असा लिहिला जातो, तर DOG हा शब्द कसा लिहाल?",
-            options: ["GRJ", "FQI", "HRK", "GSI"],
-            ans: 0,
-            exp: "प्रत्येक अक्षर +3 पुढे घेतले आहे: D+3=G, O+3=R, G+3=J → GRJ."
-          },
-          {
-            id: 34,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "जर इंग्रजी वर्णमालेनुसार PEN = 35 आणि HEN = 27 असेल, तर MEN = किती?",
-            options: ["30", "32", "34", "36"],
-            ans: 1,
-            exp: "अक्षरांच्या अनुक्रमांची बेरीज: M(13) + E(5) + N(14) = 32."
-          },
-          {
-            id: 35,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "राहुल पूर्वेकडे 4 किमी चालत गेला, नंतर डावीकडे वळून 3 किमी चालला. तर तो मूळ ठिकाणापासून किती अंतरावर आहे?",
-            options: ["7 किमी", "5 किमी", "6 किमी", "1 किमी"],
-            ans: 1,
-            exp: "पायथागोरस प्रमेयानुसार: √(4² + 3²) = √(16 + 9) = √25 = 5 किमी."
-          },
-          {
-            id: 36,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "सकाळी सूर्योदयाच्या वेळी सुमित व अमित समोरासमोर उभे राहून बोलत आहेत. सुमितची सावली त्याच्या डाव्या हाताला पडत असेल, तर अमितचे तोंड कोणत्या दिशेला आहे?",
-            options: ["पूर्व", "पश्चिम", "उत्तर", "दक्षिण"],
-            ans: 3,
-            exp: "सकाळी सावली पश्चिमेस पडते. सुमितच्या डावीकडे पश्चिम दिशा म्हणजे सुमितचे तोंड उत्तरेस आहे; म्हणून समोर उभ्या अमितचे तोंड दक्षिणेस आहे."
-          },
-          {
-            id: 37,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "एका फोटोतील मुलाकडे बोट दाखवून सीमा म्हणाली, \"हा माझ्या वडिलांच्या एकुलत्या एका मुलाचा मुलगा आहे.\" तर सीमाचे त्या मुलाशी नाते काय?",
-            options: ["आई", "आत्या", "बहीण", "मामी"],
-            ans: 1,
-            exp: "सीमाच्या वडिलांचा एकुलता एक मुलगा म्हणजे सीमाचा भाऊ, आणि भावाचा मुलगा म्हणजे पुतण्या; म्हणून सीमा त्याची 'आत्या' आहे."
-          },
-          {
-            id: 38,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "मुलांच्या एका रांगेत अजयचा दोन्ही बाजूंनी 15 वा क्रमांक आहे, तर त्या रांगेत एकूण किती मुले आहेत?",
-            options: ["30", "29", "28", "31"],
-            ans: 1,
-            exp: "एकूण मुले = (डावीकडून क्रमांक + उजवीकडून क्रमांक) - 1 = 15 + 15 - 1 = 29."
-          },
-          {
-            id: 39,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "जर 15 ऑगस्ट रोजी बुधवार असेल, तर त्याच महिन्याच्या 29 तारखेला कोणता वार असेल?",
-            options: ["मंगळवार", "बुधवार", "गुरुवार", "शुक्रवार"],
-            ans: 1,
-            exp: "15 + 14 = 29. बरोबर 14 दिवसांनी (2 आठवड्यांनी) तोच वार येतो, म्हणून बुधवार."
-          },
-          {
-            id: 40,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "दुपारी बरोबर 3 वाजता घड्याळाचा तासकाटा व मिनिटकाटा यांमध्ये किती अंशाचा कोन होतो?",
-            options: ["60°", "90°", "120°", "180°"],
-            ans: 1,
-            exp: "3 वाजता तासकाटा 3 वर आणि मिनिटकाटा 12 वर असतो (3 × 30° = 90° काटकोन)."
-          },
-          {
-            id: 41,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "वडील व मुलगा यांच्या आजच्या वयांची बेरीज 50 वर्षे आहे, तर 5 वर्षांपूर्वी त्यांच्या वयांची बेरीज किती होती?",
-            options: ["45 वर्षे", "40 वर्षे", "35 वर्षे", "55 वर्षे"],
-            ans: 1,
-            exp: "दोघांचे वय प्रत्येकी 5 वर्षांनी कमी होईल: 50 - 5 - 5 = 40 वर्षे."
-          },
-          {
-            id: 42,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "जर '+' म्हणजे '×', '×' म्हणजे '-' आणि '-' म्हणजे '+' असेल, तर 8 + 3 × 4 - 2 = किती?",
-            options: ["22", "20", "18", "26"],
-            ans: 0,
-            exp: "चिन्हे बदलल्यावर: 8 × 3 - 4 + 2 = 24 - 4 + 2 = 22."
-          },
-          {
-            id: 43,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "पुढील संख्यामालेतील पुढील पद कोणते?\n1, 4, 9, 16, 25, ?",
-            options: ["30", "35", "36", "49"],
-            ans: 2,
-            exp: "क्रमवार नैसर्गिक संख्यांचे वर्ग: 1², 2², 3², 4², 5², 6² = 36."
-          },
-          {
-            id: 44,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "खालील शब्दांचा योग्य तार्किक चढता क्रम लावा:\n1. वाक्य   2. अक्षर   3. परिच्छेद   4. शब्द",
-            options: ["2, 4, 1, 3", "2, 1, 4, 3", "4, 2, 1, 3", "1, 2, 4, 3"],
-            ans: 0,
-            exp: "अक्षर (2) → शब्द (4) → वाक्य (1) → परिच्छेद (3)."
-          },
-          {
-            id: 45,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "'भारत, महाराष्ट्र, नागपूर' यांचा संबंध दर्शवणारी योग्य वेन आकृती कोणती?",
-            options: [
-              "तीन स्वतंत्र वर्तुळे",
-              "तीन एकात एक वर्तुळे (नागपूर ⊂ महाराष्ट्र ⊂ भारत)",
-              "दोन वर्तुळे एकमेकांना छेदणारी",
-              "एक मोठे वर्तुळ व त्यात दोन वेगळी वर्तुळे"
-            ],
-            ans: 1,
-            exp: "नागपूर हे महाराष्ट्रात आहे आणि महाराष्ट्र भारतात आहे, म्हणून तीन एकात एक वर्तुळे येतील."
-          },
-          {
-            id: 46,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "जर 'पाण्याला हवा' म्हटले, 'हवेला अग्नी' म्हटले आणि 'अग्नीला आकाश' म्हटले, तर तहान लागल्यावर आपण काय पितो?",
-            options: ["पाणी", "हवा", "अग्नी", "आकाश"],
-            ans: 1,
-            exp: "आपण तहान लागल्यावर पाणी पितो, आणि सांकेतिक भाषेत पाण्याला 'हवा' म्हटले आहे."
-          },
-          {
-            id: 47,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "संख्यांमधील नियम ओळखून प्रश्नचिन्हाच्या जागी योग्य संख्या निवडा:\nपहिली ओळ: (4, 5, 20)\nदुसरी ओळ: (6, 7, 42)\nतिसरी ओळ: (8, 9, ?)",
-            options: ["63", "72", "81", "64"],
-            ans: 1,
-            exp: "पहिल्या दोन संख्यांचा गुणाकार तिसरी संख्या आहे: 8 × 9 = 72."
-          },
-          {
-            id: 48,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "लयबद्ध अक्षरमाला पूर्ण करण्यासाठी रिकाम्या जागा क्रमाने भरा:\na _ b a _ b a a _ a a b",
-            options: ["a, a, b", "b, a, a", "a, b, a", "b, b, a"],
-            ans: 0,
-            exp: "'aab' हा गट चार वेळा पुनरावृत्त होतो: aab / aab / aab / aab."
-          },
-          {
-            id: 49,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "एका टोपलीत दर मिनिटाला फुले दुप्पट होतात. 20 मिनिटांत टोपली पूर्ण भरते, तर ती टोपली अर्धी केव्हा भरली असेल?",
-            options: ["10 व्या मिनिटाला", "15 व्या मिनिटाला", "19 व्या मिनिटाला", "18 व्या मिनिटाला"],
-            ans: 2,
-            exp: "दर मिनिटाला फुले दुप्पट होत असल्याने 20 व्या मिनिटाच्या बरोबर 1 मिनिट आधी म्हणजे 19 व्या मिनिटाला टोपली अर्धी भरलेली असेल."
-          },
-          {
-            id: 50,
-            section: "बुद्धिमत्ता चाचणी",
-            q: "आरशात पाहिले असता घड्याळात 4:20 वाजल्याचे दिसते, तर प्रत्यक्षात घड्याळात किती वाजले असतील?",
-            options: ["7:40", "8:40", "7:20", "6:40"],
-            ans: 0,
-            exp: "11:60 मधून 4:20 वजा केल्यास 7:40 ही अचूक वेळ मिळते."
-          }
+          { id: 26, section: "बुद्धिमत्ता चाचणी", q: "पुढील संख्यामालिकेतील प्रश्नचिन्हाच्या (?) जागी कोणती संख्या येईल?\n2, 6, 12, 20, 30, ?", options: ["40", "42", "44", "48"], ans: 1, exp: "क्रम: 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, म्हणून 6×7 = 42." },
+          { id: 27, section: "बुद्धिमत्ता चाचणी", q: "संख्यामालिका पूर्ण करा:\n5, 11, 23, 47, 95, ?", options: ["189", "190", "191", "193"], ans: 2, exp: "प्रत्येक संख्येची दुप्पट करून 1 मिळवला आहे: (95 × 2) + 1 = 190 + 1 = 191." },
+          { id: 28, section: "बुद्धिमत्ता चाचणी", q: "अक्षरमालिका पूर्ण करा:\nB, E, H, K, N, ?", options: ["P", "Q", "R", "S"], ans: 1, exp: "प्रत्येक अक्षराच्या पुढे +3 अक्षरे घेतली आहेत: N (14) + 3 = 17 वे अक्षर 'Q'." },
+          { id: 29, section: "बुद्धिमत्ता चाचणी", q: "पहिल्या दोन पदांतील संबंध ओळखून प्रश्नचिन्हाच्या जागी योग्य पर्याय निवडा:\n7 : 56 :: 9 : ?", options: ["81", "90", "72", "99"], ans: 1, exp: "n × (n + 1) हा नियम आहे: 7 × 8 = 56, त्याचप्रमाणे 9 × 10 = 90." },
+          { id: 30, section: "बुद्धिमत्ता चाचणी", q: "योग्य सहसंबंध ओळखा:\nपुस्तक : लेखक :: चित्र : ?", options: ["रंग", "कागद", "चित्रकार", "प्रदर्शन"], ans: 2, exp: "पुस्तक लिहिणारा 'लेखक' असतो, तर चित्र काढणारा 'चित्रकार' असतो." },
+          { id: 31, section: "बुद्धिमत्ता चाचणी", q: "गटात न बसणारे (विसंगत) पद ओळखा:\n27, 64, 125, 144", options: ["27", "64", "125", "144"], ans: 3, exp: "27 (3³), 64 (4³), 125 (5³) या पूर्ण घन संख्या आहेत, तर 144 (12²) ही वर्ग संख्या आहे." },
+          { id: 32, section: "बुद्धिमत्ता चाचणी", q: "गटात न बसणारा शब्द ओळखा:\nतांबे, लोखंड, पितळ, अ‍ॅल्युमिनियम", options: ["तांबे", "लोखंड", "पितळ", "अ‍ॅल्युमिनियम"], ans: 2, exp: "तांबे, लोखंड आणि अ‍ॅल्युमिनियम हे मूळ धातू आहेत, तर 'पितळ' हा संमिश्र धातू (Alloy) आहे." },
+          { id: 33, section: "बुद्धिमत्ता चाचणी", q: "एका सांकेतिक भाषेत CAT हा शब्द FDW असा लिहिला जातो, तर DOG हा शब्द कसा लिहाल?", options: ["GRJ", "FQI", "HRK", "GSI"], ans: 0, exp: "प्रत्येक अक्षर +3 पुढे घेतले आहे: D+3=G, O+3=R, G+3=J → GRJ." },
+          { id: 34, section: "बुद्धिमत्ता चाचणी", q: "जर इंग्रजी वर्णमालेनुसार PEN = 35 आणि HEN = 27 असेल, तर MEN = किती?", options: ["30", "32", "34", "36"], ans: 1, exp: "अक्षरांच्या अनुक्रमांची बेरीज: M(13) + E(5) + N(14) = 32." },
+          { id: 35, section: "बुद्धिमत्ता चाचणी", q: "राहुल पूर्वेकडे 4 किमी चालत गेला, नंतर डावीकडे वळून 3 किमी चालला. तर तो मूळ ठिकाणापासून किती अंतरावर आहे?", options: ["7 किमी", "5 किमी", "6 किमी", "1 किमी"], ans: 1, exp: "पायथागोरस प्रमेयानुसार: √(4² + 3²) = √(16 + 9) = √25 = 5 किमी." },
+          { id: 36, section: "बुद्धिमत्ता चाचणी", q: "सकाळी सूर्योदयाच्या वेळी सुमित व अमित समोरासमोर उभे राहून बोलत आहेत. सुमितची सावली त्याच्या डाव्या हाताला पडत असेल, तर अमितचे तोंड कोणत्या दिशेला आहे?", options: ["पूर्व", "पश्चिम", "उत्तर", "दक्षिण"], ans: 3, exp: "सकाळी सावली पश्चिमेस पडते. सुमितच्या डावीकडे पश्चिम दिशा म्हणजे सुमितचे तोंड उत्तरेस आहे; म्हणून समोर उभ्या अमितचे तोंड दक्षिणेस आहे." },
+          { id: 37, section: "बुद्धिमत्ता चाचणी", q: "एका फोटोतील मुलाकडे बोट दाखवून सीमा म्हणाली, \"हा माझ्या वडिलांच्या एकुलत्या एका मुलाचा मुलगा आहे.\" तर सीमाचे त्या मुलाशी नाते काय?", options: ["आई", "आत्या", "बहीण", "मामी"], ans: 1, exp: "सीमाच्या वडिलांचा एकुलता एक मुलगा म्हणजे सीमाचा भाऊ, आणि भावाचा मुलगा म्हणजे पुतण्या; म्हणून सीमा त्याची 'आत्या' आहे." },
+          { id: 38, section: "बुद्धिमत्ता चाचणी", q: "मुलांच्या एका रांगेत अजयचा दोन्ही बाजूंनी 15 वा क्रमांक आहे, तर त्या रांगेत एकूण किती मुले आहेत?", options: ["30", "29", "28", "31"], ans: 1, exp: "एकूण मुले = (डावीकडून क्रमांक + उजवीकडून क्रमांक) - 1 = 15 + 15 - 1 = 29." },
+          { id: 39, section: "बुद्धिमत्ता चाचणी", q: "जर 15 ऑगस्ट रोजी बुधवार असेल, तर त्याच महिन्याच्या 29 तारखेला कोणता वार असेल?", options: ["मंगळवार", "बुधवार", "गुरुवार", "शुक्रवार"], ans: 1, exp: "15 + 14 = 29. बरोबर 14 दिवसांनी (2 आठवड्यांनी) तोच वार येतो, म्हणून बुधवार." },
+          { id: 40, section: "बुद्धिमत्ता चाचणी", q: "दुपारी बरोबर 3 वाजता घड्याळाचा तासकाटा व मिनिटकाटा यांमध्ये किती अंशाचा कोन होतो?", options: ["60°", "90°", "120°", "180°"], ans: 1, exp: "3 वाजता तासकाटा 3 वर आणि मिनिटकाटा 12 वर असतो (3 × 30° = 90° काटकोन)." },
+          { id: 41, section: "बुद्धिमत्ता चाचणी", q: "वडील व मुलगा यांच्या आजच्या वयांची बेरीज 50 वर्षे आहे, तर 5 वर्षांपूर्वी त्यांच्या वयांची बेरीज किती होती?", options: ["45 वर्षे", "40 वर्षे", "35 वर्षे", "55 वर्षे"], ans: 1, exp: "दोघांचे वय प्रत्येकी 5 वर्षांनी कमी होईल: 50 - 5 - 5 = 40 वर्षे." },
+          { id: 42, section: "बुद्धिमत्ता चाचणी", q: "जर '+' म्हणजे '×', '×' म्हणजे '-' आणि '-' म्हणजे '+' असेल, तर 8 + 3 × 4 - 2 = किती?", options: ["22", "20", "18", "26"], ans: 0, exp: "चिन्हे बदलल्यावर: 8 × 3 - 4 + 2 = 24 - 4 + 2 = 22." },
+          { id: 43, section: "बुद्धिमत्ता चाचणी", q: "पुढील संख्यामालेतील पुढील पद कोणते?\n1, 4, 9, 16, 25, ?", options: ["30", "35", "36", "49"], ans: 2, exp: "क्रमवार नैसर्गिक संख्यांचे वर्ग: 1², 2², 3², 4², 5², 6² = 36." },
+          { id: 44, section: "बुद्धिमत्ता चाचणी", q: "खालील शब्दांचा योग्य तार्किक चढता क्रम लावा:\n1. वाक्य   2. अक्षर   3. परिच्छेद   4. शब्द", options: ["2, 4, 1, 3", "2, 1, 4, 3", "4, 2, 1, 3", "1, 2, 4, 3"], ans: 0, exp: "अक्षर (2) → शब्द (4) → वाक्य (1) → परिच्छेद (3)." },
+          { id: 45, section: "बुद्धिमत्ता चाचणी", q: "'भारत, महाराष्ट्र, नागपूर' यांचा संबंध दर्शवणारी योग्य वेन आकृती कोणती?", options: ["तीन स्वतंत्र वर्तुळे", "तीन एकात एक वर्तुळे (नागपूर ⊂ महाराष्ट्र ⊂ भारत)", "दोन वर्तुळे एकमेकांना छेदणारी", "एक मोठे वर्तुळ व त्यात दोन वेगळी वर्तुळे"], ans: 1, exp: "नागपूर हे महाराष्ट्रात आहे आणि महाराष्ट्र भारतात आहे, म्हणून तीन एकात एक वर्तुळे येतील." },
+          { id: 46, section: "बुद्धिमत्ता चाचणी", q: "जर 'पाण्याला हवा' म्हटले, 'हवेला अग्नी' म्हटले आणि 'अग्नीला आकाश' म्हटले, तर तहान लागल्यावर आपण काय पितो?", options: ["पाणी", "हवा", "अग्नी", "आकाश"], ans: 1, exp: "आपण तहान लागल्यावर पाणी पितो, आणि सांकेतिक भाषेत पाण्याला 'हवा' म्हटले आहे." },
+          { id: 47, section: "बुद्धिमत्ता चाचणी", q: "संख्यांमधील नियम ओळखून प्रश्नचिन्हाच्या जागी योग्य संख्या निवडा:\nपहिली ओळ: (4, 5, 20)\nदुसरी ओळ: (6, 7, 42)\nतिसरी ओळ: (8, 9, ?)", options: ["63", "72", "81", "64"], ans: 1, exp: "पहिल्या दोन संख्यांचा गुणाकार तिसरी संख्या आहे: 8 × 9 = 72." },
+          { id: 48, section: "बुद्धिमत्ता चाचणी", q: "लयबद्ध अक्षरमाला पूर्ण करण्यासाठी रिकाम्या जागा क्रमाने भरा:\na _ b a _ b a a _ a a b", options: ["a, a, b", "b, a, a", "a, b, a", "b, b, a"], ans: 0, exp: "'aab' हा गट चार वेळा पुनरावृत्त होतो: aab / aab / aab / aab." },
+          { id: 49, section: "बुद्धिमत्ता चाचणी", q: "एका टोपलीत दर मिनिटाला फुले दुप्पट होतात. 20 मिनिटांत टोपली पूर्ण भरते, तर ती टोपली अर्धी केव्हा भरली असेल?", options: ["10 व्या मिनिटाला", "15 व्या मिनिटाला", "19 व्या मिनिटाला", "18 व्या मिनिटाला"], ans: 2, exp: "दर मिनिटाला फुले दुप्पट होत असल्याने 20 व्या मिनिटाच्या बरोबर 1 मिनिट आधी म्हणजे 19 व्या मिनिटाला टोपली अर्धी भरलेली असेल." },
+          { id: 50, section: "बुद्धिमत्ता चाचणी", q: "आरशात पाहिले असता घड्याळात 4:20 वाजल्याचे दिसते, तर प्रत्यक्षात घड्याळात किती वाजले असतील?", options: ["7:40", "8:40", "7:20", "6:40"], ans: 0, exp: "11:60 मधून 4:20 वजा केल्यास 7:40 ही अचूक वेळ मिळते." }
         ]
       }
     };
@@ -1680,7 +1045,6 @@
     let paletteFilter = "all";
     let lastCompletedAttempt = null;
 
-    // Firebase & Teacher Mode State
     let firebaseDb = null;
     let isFirebaseReady = false;
     let isTeacherUnlocked = false;
@@ -1730,8 +1094,8 @@
 
     document.addEventListener("keydown", (e) => {
       if (!session || session.submitted) return;
-      if (document.getElementById("submitModal").classList.contains("hidden") === false) return;
-      if (document.getElementById("logsModal").classList.contains("hidden") === false) return;
+      if (!document.getElementById("submitModal").classList.contains("hidden")) return;
+      if (!document.getElementById("logsModal").classList.contains("hidden")) return;
 
       if (e.key === "ArrowRight") {
         e.preventDefault();
@@ -1746,11 +1110,8 @@
     });
 
     function getLocalLogs() {
-      try {
-        return JSON.parse(localStorage.getItem(ATTEMPT_LOGS_KEY)) || [];
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(ATTEMPT_LOGS_KEY)) || []; }
+      catch { return []; }
     }
 
     function saveLocalLogs(logs) {
@@ -1765,15 +1126,9 @@
 
     function pushAttemptToFirebase(record) {
       if (!isFirebaseReady || !firebaseDb) return;
-      firebaseDb
-        .ref("exam_logs/" + record.attemptId)
-        .set(record)
-        .then(() => {
-          removeFromPendingSync(record.attemptId);
-        })
-        .catch(() => {
-          queuePendingSync(record);
-        });
+      firebaseDb.ref("exam_logs/" + record.attemptId).set(record)
+        .then(() => removeFromPendingSync(record.attemptId))
+        .catch(() => queuePendingSync(record));
     }
 
     function queuePendingSync(record) {
@@ -1788,9 +1143,7 @@
 
     function removeFromPendingSync(attemptId) {
       try {
-        const pending = (JSON.parse(localStorage.getItem(PENDING_SYNC_KEY)) || []).filter(
-          p => p.attemptId !== attemptId
-        );
+        const pending = (JSON.parse(localStorage.getItem(PENDING_SYNC_KEY)) || []).filter(p => p.attemptId !== attemptId);
         localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(pending));
       } catch {}
     }
@@ -1807,15 +1160,14 @@
       try {
         const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
         const banner = document.getElementById("resumeBanner");
-        if (!raw) {
-          banner.classList.add("hidden");
-          return;
-        }
+        if (!raw) { banner.classList.add("hidden"); return; }
         const saved = JSON.parse(raw);
-        if (saved && !saved.submitted && saved.remainingSeconds > 0) {
+        const exam = saved && EXAMS[saved.examId];
+        if (saved && exam && !saved.submitted && saved.remainingSeconds > 0 && saved.durationSeconds === exam.durationSeconds) {
           const answeredCount = Object.keys(saved.answers || {}).length;
+          const totalQ = exam.questions.length;
           document.getElementById("resumeDetails").textContent =
-            `${saved.examTitle} • ${saved.studentName || "Student"} (${answeredCount}/50 answered, ${formatTime(saved.remainingSeconds)} left)`;
+            `${saved.examTitle} • ${saved.studentName || "Student"} (${answeredCount}/${totalQ} answered, ${formatTime(saved.remainingSeconds)} left)`;
           banner.classList.remove("hidden");
         } else {
           localStorage.removeItem(ACTIVE_SESSION_KEY);
@@ -1828,11 +1180,8 @@
 
     function saveActiveSession() {
       if (!session || session.submitted) return;
-      try {
-        localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(session));
-      } catch (err) {
-        console.warn("Local storage save skipped:", err);
-      }
+      try { localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(session)); }
+      catch (err) { console.warn("Local storage save skipped:", err); }
     }
 
     function discardSavedSession() {
@@ -1854,6 +1203,7 @@
     // =========================================================================
     function startExam(examId) {
       const exam = EXAMS[examId];
+      if (!exam) return;
       const nameInput = document.getElementById("studentNameInput").value.trim();
       const studentName = nameInput || "Student";
 
@@ -1866,8 +1216,8 @@
         durationSeconds: exam.durationSeconds,
         remainingSeconds: exam.durationSeconds,
         currentIndex: 0,
-        answers: {},   // { qIndex: optionIndex }
-        flagged: {},   // { qIndex: true }
+        answers: {},
+        flagged: {},
         activityTrail: [],
         submitted: false
       };
@@ -1882,21 +1232,48 @@
         const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
         if (!raw) return;
         session = JSON.parse(raw);
+        const exam = EXAMS[session.examId];
+        if (!exam) { discardSavedSession(); return; }
+        if (session.currentIndex >= exam.questions.length) session.currentIndex = 0;
         logEvent("EXAM_RESUMED", `Resumed exam at Q${session.currentIndex + 1}`);
         saveActiveSession();
         enterExamUI();
-      } catch {
-        discardSavedSession();
-      }
+      } catch { discardSavedSession(); }
+    }
+
+    function buildSectionTabs() {
+      const exam = EXAMS[session.examId];
+      const total = exam.questions.length;
+      const container = document.getElementById("sectionTabsContainer");
+      container.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.className = "tab-btn";
+      allBtn.id = "secTabAll";
+      allBtn.textContent = `All (1–${total})`;
+      allBtn.onclick = () => jumpToSection("all");
+      container.appendChild(allBtn);
+
+      (exam.sections || []).forEach(sec => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn";
+        btn.dataset.section = sec.name;
+        btn.textContent = sec.label;
+        btn.onclick = () => jumpToSection(sec.name);
+        container.appendChild(btn);
+      });
     }
 
     function enterExamUI() {
+      const exam = EXAMS[session.examId];
       document.getElementById("homeView").classList.add("hidden");
       document.getElementById("resultsView").classList.add("hidden");
       document.getElementById("examView").classList.remove("hidden");
       document.getElementById("homeNavBtn").classList.add("hidden");
       document.getElementById("activeExamTitle").textContent = session.examTitle;
+      document.getElementById("fltAll").textContent = `All (${exam.questions.length})`;
 
+      buildSectionTabs();
       paletteFilter = "all";
       updateFilterButtons();
       renderQuestion();
@@ -1927,26 +1304,18 @@
       const el = document.getElementById("timerDisplay");
       el.textContent = formatTime(session.remainingSeconds);
       el.classList.remove("warning", "danger");
-      if (session.remainingSeconds <= 300) {
-        el.classList.add("danger");
-      } else if (session.remainingSeconds <= 600) {
-        el.classList.add("warning");
-      }
+      if (session.remainingSeconds <= 300) el.classList.add("danger");
+      else if (session.remainingSeconds <= 600) el.classList.add("warning");
     }
 
     function startTimer() {
       if (timerInterval) clearInterval(timerInterval);
       updateTimerDisplay();
       timerInterval = setInterval(() => {
-        if (!session || session.submitted) {
-          clearInterval(timerInterval);
-          return;
-        }
+        if (!session || session.submitted) { clearInterval(timerInterval); return; }
         session.remainingSeconds--;
         updateTimerDisplay();
-        if (session.remainingSeconds % 5 === 0) {
-          saveActiveSession();
-        }
+        if (session.remainingSeconds % 5 === 0) saveActiveSession();
         if (session.remainingSeconds <= 0) {
           clearInterval(timerInterval);
           submitExam("AUTO_TIMEOUT");
@@ -1966,12 +1335,14 @@
       document.getElementById("qNumberLabel").textContent = `Question ${idx + 1} of ${total}`;
       document.getElementById("qSectionBadge").textContent = qObj.section;
 
-      document.getElementById("secTabAll").classList.toggle("active", false);
-      document.getElementById("secTabEng").classList.toggle("active", qObj.section === "English");
-      document.getElementById("secTabInt").classList.toggle("active", qObj.section === "बुद्धिमत्ता चाचणी");
+      document.querySelectorAll("#sectionTabsContainer .tab-btn").forEach(btn => {
+        if (btn.id === "secTabAll") btn.classList.remove("active");
+        else btn.classList.toggle("active", btn.dataset.section === qObj.section);
+      });
 
       const passageBox = document.getElementById("passageBox");
       if (qObj.passage) {
+        document.getElementById("passageTitle").textContent = qObj.passageTitle || "Reading Passage";
         document.getElementById("passageText").textContent = qObj.passage;
         passageBox.classList.remove("hidden");
       } else {
@@ -1994,11 +1365,7 @@
         const card = document.createElement("div");
         card.className = "option-card" + (chosen === optIdx ? " selected" : "");
         card.onclick = () => selectOption(optIdx);
-
-        card.innerHTML = `
-          <span class="opt-letter">${letters[optIdx]}</span>
-          <span>${escapeHTML(optText)}</span>
-        `;
+        card.innerHTML = `<span class="opt-letter">${letters[optIdx]}</span><span>${escapeHTML(optText)}</span>`;
         container.appendChild(card);
       });
 
@@ -2012,11 +1379,8 @@
       const prev = session.answers[idx];
       session.answers[idx] = optIdx;
 
-      if (prev === undefined) {
-        logEvent("ANSWER_SELECTED", `Q${idx + 1}: Selected Option ${letters[optIdx]}`);
-      } else if (prev !== optIdx) {
-        logEvent("ANSWER_CHANGED", `Q${idx + 1}: Changed ${letters[prev]} → ${letters[optIdx]}`);
-      }
+      if (prev === undefined) logEvent("ANSWER_SELECTED", `Q${idx + 1}: Selected Option ${letters[optIdx]}`);
+      else if (prev !== optIdx) logEvent("ANSWER_CHANGED", `Q${idx + 1}: Changed ${letters[prev]} → ${letters[optIdx]}`);
 
       saveActiveSession();
       renderQuestion();
@@ -2080,7 +1444,8 @@
       const questions = EXAMS[session.examId].questions;
       if (sec === "all") {
         jumpToQuestion(0);
-        document.getElementById("secTabAll").classList.add("active");
+        const allTab = document.getElementById("secTabAll");
+        if (allTab) allTab.classList.add("active");
         return;
       }
       const firstIdx = questions.findIndex(q => q.section === sec);
@@ -2106,10 +1471,7 @@
     function renderPalette() {
       const exam = EXAMS[session.examId];
       const total = exam.questions.length;
-      let ansCount = 0;
-      let flagOnlyCount = 0;
-      let ansFlagCount = 0;
-      let unansCount = 0;
+      let ansCount = 0, flagOnlyCount = 0, ansFlagCount = 0, unansCount = 0;
 
       const grid = document.getElementById("paletteGrid");
       grid.innerHTML = "";
@@ -2159,10 +1521,7 @@
       const start = session.currentIndex;
       for (let offset = 1; offset <= total; offset++) {
         const idx = (start + offset) % total;
-        if (session.flagged[idx]) {
-          jumpToQuestion(idx);
-          return;
-        }
+        if (session.flagged[idx]) { jumpToQuestion(idx); return; }
       }
     }
 
@@ -2174,6 +1533,7 @@
       const ansCount = Object.keys(session.answers).length;
       const flagCount = Object.keys(session.flagged).length;
 
+      document.getElementById("subModalTotal").textContent = total;
       document.getElementById("subModalAns").textContent = ansCount;
       document.getElementById("subModalUnans").textContent = total - ansCount;
       document.getElementById("subModalFlag").textContent = flagCount;
@@ -2212,10 +1572,7 @@
 
       const exam = EXAMS[session.examId];
       const total = exam.questions.length;
-      let correct = 0;
-      let wrong = 0;
-      let skipped = 0;
-
+      let correct = 0, wrong = 0, skipped = 0;
       const sectionStats = {};
 
       exam.questions.forEach((qObj, idx) => {
@@ -2226,17 +1583,9 @@
         st.total++;
 
         const chosen = session.answers[idx];
-        if (chosen === undefined) {
-          skipped++;
-          st.skipped++;
-        } else if (chosen === qObj.ans) {
-          correct++;
-          st.correct++;
-          st.marks += exam.marksPerQuestion;
-        } else {
-          wrong++;
-          st.wrong++;
-        }
+        if (chosen === undefined) { skipped++; st.skipped++; }
+        else if (chosen === qObj.ans) { correct++; st.correct++; st.marks += exam.marksPerQuestion; }
+        else { wrong++; st.wrong++; }
       });
 
       const score = correct * exam.marksPerQuestion;
@@ -2265,13 +1614,11 @@
         activityTrail: [...session.activityTrail]
       };
 
-      // 1. Always save locally first
       const logs = getLocalLogs();
       logs.unshift(attemptRecord);
       saveLocalLogs(logs);
       localStorage.removeItem(ACTIVE_SESSION_KEY);
 
-      // 2. Sync to Firebase Cloud Database if configured
       if (isFirebaseReady) {
         queuePendingSync(attemptRecord);
         pushAttemptToFirebase(attemptRecord);
@@ -2282,6 +1629,7 @@
 
     function displayResults(record) {
       lastCompletedAttempt = record;
+      const exam = EXAMS[record.examId];
 
       document.getElementById("homeView").classList.add("hidden");
       document.getElementById("examView").classList.add("hidden");
@@ -2290,13 +1638,14 @@
 
       document.getElementById("resExamTitle").textContent = record.examTitle;
       document.getElementById("resStudentMeta").textContent =
-        `Student: ${record.studentName} • Submitted: ${record.submittedAt} • Flagged Questions: ${record.flaggedCount}`;
+        `Student: ${record.studentName} • Submitted: ${record.submittedAt} • Flagged Questions: ${record.flaggedCount ?? 0}`;
 
       document.getElementById("resScore").textContent = `${record.score} / ${record.maxMarks}`;
       document.getElementById("resPercent").textContent = `${record.percentage}%`;
       document.getElementById("resCorrect").textContent = record.correct;
       document.getElementById("resWrong").textContent = record.wrong;
       document.getElementById("resTimeTaken").textContent = record.timeTakenFormatted;
+      document.getElementById("revFltAll").textContent = `All (${exam ? exam.questions.length : ""})`;
 
       const tbody = document.getElementById("sectionBreakdownBody");
       tbody.innerHTML = "";
@@ -2327,6 +1676,8 @@
       const exam = EXAMS[record.examId];
       const container = document.getElementById("reviewContainer");
       container.innerHTML = "";
+      if (!exam) return;
+
       const letters = ["A", "B", "C", "D"];
       const ansMap = record.answers || {};
       const flagMap = record.flagged || {};
@@ -2335,9 +1686,7 @@
         const chosen = ansMap[idx];
         const wasFlagged = !!flagMap[idx];
         let status = "skipped";
-        if (chosen !== undefined) {
-          status = chosen === qObj.ans ? "correct" : "wrong";
-        }
+        if (chosen !== undefined) status = chosen === qObj.ans ? "correct" : "wrong";
 
         if (filter === "wrong" && status !== "wrong") return;
         if (filter === "correct" && status !== "correct") return;
@@ -2348,19 +1697,12 @@
         div.className = `review-item ${status}`;
 
         const badgeHTML =
-          status === "correct"
-            ? `<span class="badge-status badge-correct">✓ Correct (+2)</span>`
-            : status === "wrong"
-            ? `<span class="badge-status badge-wrong">✕ Incorrect (0)</span>`
-            : `<span class="badge-status badge-skip">Unanswered (0)</span>`;
+          status === "correct" ? `<span class="badge-status badge-correct">✓ Correct (+2)</span>`
+          : status === "wrong" ? `<span class="badge-status badge-wrong">✕ Incorrect (0)</span>`
+          : `<span class="badge-status badge-skip">Unanswered (0)</span>`;
 
         const flagBadge = wasFlagged ? `<span class="badge-status badge-flag">⚑ Flagged</span>` : "";
-
-        const userChoiceText =
-          chosen !== undefined
-            ? `<strong>${letters[chosen]}.</strong> ${escapeHTML(qObj.options[chosen])}`
-            : "<em>Not Attempted</em>";
-
+        const userChoiceText = chosen !== undefined ? `<strong>${letters[chosen]}.</strong> ${escapeHTML(qObj.options[chosen])}` : "<em>Not Attempted</em>";
         const correctChoiceText = `<strong>${letters[qObj.ans]}.</strong> ${escapeHTML(qObj.options[qObj.ans])}`;
 
         div.innerHTML = `
@@ -2386,11 +1728,8 @@
     // =========================================================================
     function openLogsModal() {
       updateLogsModalHeaderState();
-      if (isTeacherUnlocked && isFirebaseReady) {
-        refreshCloudLogs();
-      } else {
-        renderLogsTable();
-      }
+      if (isTeacherUnlocked && isFirebaseReady) refreshCloudLogs();
+      else renderLogsTable();
       document.getElementById("logsModal").classList.remove("hidden");
     }
 
@@ -2418,18 +1757,12 @@
 
     function unlockTeacherLogs() {
       const entered = (document.getElementById("teacherPinInput").value || "").trim();
-      if (entered !== TEACHER_PIN) {
-        alert("Incorrect Teacher PIN.");
-        return;
-      }
+      if (entered !== TEACHER_PIN) { alert("Incorrect Teacher PIN."); return; }
       isTeacherUnlocked = true;
       document.getElementById("teacherPinInput").value = "";
       updateLogsModalHeaderState();
-      if (isFirebaseReady) {
-        refreshCloudLogs();
-      } else {
-        renderLogsTable();
-      }
+      if (isFirebaseReady) refreshCloudLogs();
+      else renderLogsTable();
     }
 
     function lockTeacherLogs() {
@@ -2441,16 +1774,11 @@
     }
 
     function refreshCloudLogs() {
-      if (!isFirebaseReady || !firebaseDb) {
-        renderLogsTable();
-        return;
-      }
+      if (!isFirebaseReady || !firebaseDb) { renderLogsTable(); return; }
       const statusEl = document.getElementById("logsModeStatus");
       statusEl.textContent = "Loading all student logs from Firebase...";
 
-      firebaseDb
-        .ref("exam_logs")
-        .once("value")
+      firebaseDb.ref("exam_logs").once("value")
         .then(snapshot => {
           const val = snapshot.val() || {};
           cloudLogsCache = Object.values(val);
@@ -2466,18 +1794,10 @@
 
     function getMergedLogs() {
       const local = getLocalLogs();
-      if (!isTeacherUnlocked || !isFirebaseReady) {
-        return local;
-      }
+      if (!isTeacherUnlocked || !isFirebaseReady) return local;
       const map = new Map();
-      cloudLogsCache.forEach(item => {
-        if (item && item.attemptId) map.set(item.attemptId, item);
-      });
-      local.forEach(item => {
-        if (item && item.attemptId && !map.has(item.attemptId)) {
-          map.set(item.attemptId, item);
-        }
-      });
+      cloudLogsCache.forEach(item => { if (item && item.attemptId) map.set(item.attemptId, item); });
+      local.forEach(item => { if (item && item.attemptId && !map.has(item.attemptId)) map.set(item.attemptId, item); });
       return Array.from(map.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     }
 
@@ -2488,7 +1808,8 @@
       tbody.innerHTML = "";
 
       const filtered = currentDisplayedLogs.filter(l =>
-        (l.studentName || "").toLowerCase().includes(query)
+        (l.studentName || "").toLowerCase().includes(query) ||
+        (l.examTitle || "").toLowerCase().includes(query)
       );
 
       if (filtered.length === 0) {
@@ -2528,7 +1849,6 @@
     function viewActivityTrail(attemptId) {
       const found = currentDisplayedLogs.find(l => l.attemptId === attemptId);
       if (!found) return;
-
       document.getElementById("trailMeta").textContent =
         `${found.studentName} • ${found.examTitle} • Score: ${found.score}/${found.maxMarks}`;
 
@@ -2569,61 +1889,25 @@
 
     function exportLogsCSV() {
       const logs = currentDisplayedLogs.length ? currentDisplayedLogs : getMergedLogs();
-      if (logs.length === 0) {
-        alert("No logs available to export.");
-        return;
-      }
+      if (logs.length === 0) { alert("No logs available to export."); return; }
 
-      const headers = [
-        "Attempt ID",
-        "Date & Time",
-        "Student Name",
-        "Exam Title",
-        "Score",
-        "Max Marks",
-        "Percentage",
-        "Correct",
-        "Wrong",
-        "Unanswered",
-        "Flagged Count",
-        "Time Taken"
-      ];
-
+      const headers = ["Attempt ID", "Date & Time", "Student Name", "Exam Title", "Score", "Max Marks", "Percentage", "Correct", "Wrong", "Unanswered", "Flagged Count", "Time Taken"];
       const rows = logs.map(l => [
-        l.attemptId,
-        l.submittedAt,
-        l.studentName,
-        l.examTitle,
-        l.score,
-        l.maxMarks,
-        l.percentage + "%",
-        l.correct,
-        l.wrong,
-        l.skipped,
-        l.flaggedCount ?? 0,
-        l.timeTakenFormatted
+        l.attemptId, l.submittedAt, l.studentName, l.examTitle, l.score, l.maxMarks,
+        l.percentage + "%", l.correct, l.wrong, l.skipped, l.flaggedCount ?? 0, l.timeTakenFormatted
       ]);
 
-      const csvContent =
-        "\uFEFF" +
-        [headers, ...rows]
-          .map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
-          .join("\n");
+      const csvContent = "\uFEFF" + [headers, ...rows]
+        .map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+        .join("\n");
 
       downloadFile(csvContent, `exam_logs_${new Date().toISOString().slice(0, 10)}.csv`, "text/csv;charset=utf-8;");
     }
 
     function exportLogsJSON() {
       const logs = currentDisplayedLogs.length ? currentDisplayedLogs : getMergedLogs();
-      if (logs.length === 0) {
-        alert("No logs available to export.");
-        return;
-      }
-      downloadFile(
-        JSON.stringify(logs, null, 2),
-        `exam_logs_${new Date().toISOString().slice(0, 10)}.json`,
-        "application/json"
-      );
+      if (logs.length === 0) { alert("No logs available to export."); return; }
+      downloadFile(JSON.stringify(logs, null, 2), `exam_logs_${new Date().toISOString().slice(0, 10)}.json`, "application/json");
     }
 
     function downloadFile(content, filename, mimeType) {
